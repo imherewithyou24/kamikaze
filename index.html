@@ -2,45 +2,30 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>HIMA Psikologi FKIK ULM — Ekosistem Digital & Tanya Kating</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Karisma — HIMA Psikologi FKIK ULM</title>
     <style>
         /* ==========================================================================
-           100% SELF-CONTAINED ULTRA-CLEAN MINIMALIST WHITE CSS
-           (Zero External CDN Dependencies — Guaranteed Instant Render on Mobile iOS/Android)
-           Palette Reference:
-           - Pure White Canvas (85%): #FFFFFF & #FAF9F6
-           - Deep Ocean Accent: #2C365A (RGB: 44, 54, 90)
-           - Soft Cream Surface: #EEE8DF (RGB: 238, 232, 223)
-           - Warm Beige Hairline: #C4BCB0 (RGB: 196, 188, 176)
+           HUMAN-CRAFTED MINIMALIST DESIGN SYSTEM
+           Palette:
+           - Canvas: #FFFFFF (Pure White) & #FAF8F5 (Subtle Warm Surface)
+           - Primary Ink / Accent: #2C365A (Deep Ocean)
+           - Subtle Highlight: #EEE8DF (Soft Cream)
+           - Hairline Divider: #EAE6DF & #C4BCB0 (Warm Beige)
            ========================================================================== */
         :root {
-            --white: #FFFFFF;
-            --alabaster: #FAF9F6;
+            --bg: #FFFFFF;
+            --surface: #FAF8F5;
             --cream: #EEE8DF;
-            --cream-soft: #F5F2EB;
             --beige: #C4BCB0;
-            --border-hairline: rgba(196, 188, 176, 0.55);
-            --border-strong: rgba(44, 54, 90, 0.22);
+            --line: #EAE6DF;
             --ocean: #2C365A;
-            --ocean-hover: #1E2642;
-            --ocean-soft: rgba(44, 54, 90, 0.07);
-            --text-main: #182038;
-            --text-secondary: #56607A;
-            --text-muted: #828A9E;
-            --emerald: #059669;
-            --rose: #E11D48;
-            --shadow-xs: 0 2px 6px rgba(44, 54, 90, 0.03);
-            --shadow-card: 0 10px 30px -6px rgba(44, 54, 90, 0.05), 0 2px 8px -2px rgba(44, 54, 90, 0.03);
-            --shadow-hover: 0 18px 36px -8px rgba(44, 54, 90, 0.09), 0 4px 12px -2px rgba(44, 54, 90, 0.04);
-            --shadow-float: 0 14px 34px rgba(44, 54, 90, 0.16);
-            --radius-sm: 10px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-xl: 24px;
-            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --ocean-hover: #1F2744;
+            --ink: #1E2436;
+            --muted: #687086;
+            --subtle: #8E95A8;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-serif: "Georgia", "Times New Roman", serif;
-            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
         }
 
         * {
@@ -50,1984 +35,1159 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html {
-            scroll-behavior: smooth;
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
         }
 
         body {
-            background-color: var(--white);
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            line-height: 1.55;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            padding-bottom: 92px;
+            padding-bottom: 88px;
         }
 
-        @media (min-width: 860px) {
+        @media (min-width: 768px) {
             body {
-                padding-bottom: 40px;
+                padding-bottom: 48px;
             }
         }
 
-        /* Typography Utilities */
-        .serif-accent {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-weight: 400;
+        /* ==========================================================================
+           CRITICAL iOS SAFARI / WEBVIEW AUTO-ZOOM & OVERFLOW PREVENTION
+           Every input, textarea, and select MUST be 16px so iOS never zooms in.
+           ========================================================================== */
+        input, textarea, select, button {
+            font-family: inherit;
+            font-size: 16px !important;
+            line-height: 1.5;
+            color: var(--ink);
         }
 
-        .mono-tag {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 0.04em;
+        button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            touch-action: manipulation;
         }
 
-        /* Layout Containers */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        p, h1, h2, h3, h4, span, div {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        /* ==========================================================================
+           SPACIOUS CONTAINER & LAYOUT
+           ========================================================================== */
         .container {
-            max-width: 1120px;
+            width: 100%;
+            max-width: 820px;
             margin: 0 auto;
-            padding: 0 16px;
+            padding-left: 24px;
+            padding-right: 24px;
         }
 
-        @media (min-width: 640px) {
+        @media (min-width: 768px) {
             .container {
-                padding: 0 24px;
+                padding-left: 40px;
+                padding-right: 40px;
             }
         }
 
-        /* Top Bulletin Banner */
-        .bulletin-bar {
-            background-color: var(--cream-soft);
-            border-bottom: 1px solid var(--border-hairline);
-            padding: 8px 0;
-            font-size: 12px;
-            color: var(--ocean);
-        }
-
-        .bulletin-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .bulletin-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-
-        .badge-ocean {
-            background-color: var(--ocean);
-            color: var(--white);
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 2px 8px;
-            border-radius: 999px;
-            flex-shrink: 0;
-        }
-
-        .truncate-text {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Sticky Apple-Style Frosted Header */
+        /* ==========================================================================
+           MINIMAL TOP NAVIGATION BAR
+           ========================================================================== */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(255, 255, 255, 0.90);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border-hairline);
+            height: 68px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
         }
 
         .header-inner {
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 66px;
-            gap: 12px;
+            gap: 16px;
         }
 
-        .brand-btn {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: none;
-            border: none;
-            cursor: pointer;
+        .brand-link {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 10px;
             text-align: left;
-            color: inherit;
         }
 
-        .psi-squircle {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background-color: var(--cream);
-            border: 1px solid var(--beige);
-            color: var(--ocean);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .brand-psi {
             font-family: var(--font-serif);
-            font-size: 23px;
+            font-size: 22px;
+            color: var(--ocean);
             font-weight: 400;
-            box-shadow: var(--shadow-xs);
-            flex-shrink: 0;
-            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .brand-btn:hover .psi-squircle {
-            background-color: var(--ocean);
-            color: var(--cream);
-            transform: scale(1.04);
-        }
-
-        .brand-title-row {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .brand-name {
-            font-size: 15px;
-            font-weight: 700;
+        .brand-title {
+            font-size: 17px !important;
+            font-weight: 600;
             color: var(--ocean);
             letter-spacing: -0.02em;
         }
 
-        .period-pill {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 1px 8px;
-            border-radius: 999px;
-            background-color: var(--cream);
-            color: var(--ocean);
-            border: 1px solid var(--border-hairline);
+        .brand-subtitle {
+            font-size: 13px !important;
+            color: var(--muted);
+            font-weight: 400;
+            margin-left: 2px;
         }
 
-        .brand-sub {
-            font-size: 11px;
-            color: var(--text-secondary);
-            display: none;
-        }
-
-        @media (min-width: 560px) {
-            .brand-sub {
-                display: block;
-            }
-        }
-
-        /* Desktop Navigation Pills */
         .desktop-nav {
             display: none;
             align-items: center;
-            gap: 4px;
-            background-color: var(--alabaster);
-            padding: 5px;
-            border-radius: 16px;
-            border: 1px solid var(--border-hairline);
+            gap: 28px;
         }
 
-        @media (min-width: 860px) {
+        @media (min-width: 680px) {
             .desktop-nav {
                 display: flex;
             }
         }
 
-        .nav-pill-btn {
-            background: transparent;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 11px;
-            font-size: 12.5px;
+        .nav-link {
+            font-size: 14px !important;
+            font-weight: 500;
+            color: var(--muted);
+            padding: 6px 0;
+            border-bottom: 1.5px solid transparent;
+            transition: color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ocean);
+        }
+
+        .nav-link.active {
+            color: var(--ocean);
             font-weight: 600;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.18s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            border-bottom-color: var(--ocean);
         }
 
-        .nav-pill-btn:hover {
-            color: var(--ocean);
-            background-color: rgba(255, 255, 255, 0.8);
-        }
-
-        .nav-pill-btn.active {
-            background-color: var(--ocean);
-            color: var(--white);
-            box-shadow: var(--shadow-xs);
-        }
-
-        .nav-badge-count {
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 999px;
-            background-color: var(--cream);
-            color: var(--ocean);
-            font-weight: 700;
-        }
-
-        .nav-pill-btn.active .nav-badge-count {
-            background-color: rgba(238, 232, 223, 0.22);
-            color: var(--white);
-        }
-
-        /* Right Header Status */
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .live-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background-color: var(--cream-soft);
-            border: 1px solid var(--border-hairline);
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--ocean);
-        }
-
-        .pulse-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: var(--emerald);
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
-        }
-
-        /* Views & Sections */
-        .tab-view {
-            display: none;
-            padding-top: 24px;
-            animation: fadeInView 0.22s ease-out;
-        }
-
-        .tab-view.active {
-            display: block;
-        }
-
-        @keyframes fadeInView {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Cards & Surfaces */
-        .card {
-            background-color: var(--white);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .card-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--border-strong);
-        }
-
-        /* Buttons */
-        .btn-ocean {
-            background-color: var(--ocean);
-            color: var(--white);
-            border: 1px solid var(--ocean);
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.18s ease;
-            text-decoration: none;
-        }
-
-        .btn-ocean:hover {
-            background-color: var(--ocean-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px -4px rgba(44, 54, 90, 0.25);
-        }
-
-        .btn-outline {
-            background-color: var(--white);
-            color: var(--ocean);
-            border: 1px solid var(--beige);
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.18s ease;
-            text-decoration: none;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--cream-soft);
-            border-color: var(--ocean);
-        }
-
-        .pill-cream {
-            background-color: var(--cream);
-            color: var(--ocean);
-            border: 1px solid var(--border-hairline);
-            padding: 4px 11px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* ==========================================================================
-           HERO & BENTO GRID (TAB 1: BERANDA)
-           ========================================================================== */
-        .hero-card {
-            padding: 28px 22px;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 28px;
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F6 100%);
-        }
-
-        @media (min-width: 768px) {
-            .hero-card {
-                padding: 44px 40px;
-            }
-        }
-
-        .hero-watermark {
-            position: absolute;
-            right: -12px;
-            bottom: -36px;
-            font-family: var(--font-serif);
-            font-size: 210px;
-            color: rgba(44, 54, 90, 0.035);
-            pointer-events: none;
-            user-select: none;
-            line-height: 1;
-        }
-
-        .hero-title {
-            font-size: clamp(26px, 4.5vw, 46px);
-            font-weight: 700;
-            color: var(--ocean);
-            letter-spacing: -0.03em;
-            line-height: 1.14;
-            margin: 14px 0 12px;
-            max-width: 760px;
-        }
-
-        .hero-desc {
-            font-size: 14.5px;
-            color: var(--text-secondary);
-            max-width: 650px;
-            margin-bottom: 22px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin-top: 28px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border-hairline);
-        }
-
-        @media (min-width: 640px) {
-            .metrics-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .metric-label {
-            font-size: 11.5px;
-            color: var(--text-secondary);
-        }
-
-        .metric-val {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--ocean);
-            margin-top: 2px;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .section-eyebrow {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-secondary);
-        }
-
-        .section-title {
-            font-size: clamp(20px, 3vw, 28px);
-            font-weight: 700;
-            color: var(--ocean);
-            letter-spacing: -0.02em;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 18px;
-            margin-bottom: 28px;
-        }
-
-        @media (min-width: 768px) {
-            .grid-3 {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 18px;
-            margin-bottom: 28px;
-        }
-
-        @media (min-width: 768px) {
-            .grid-2 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* Symbolic Minimalist Art Header inside Pillar Cards */
-        .pillar-art {
-            height: 148px;
-            background-color: var(--alabaster);
-            border-bottom: 1px solid var(--border-hairline);
-            border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .pillar-body {
-            padding: 20px;
-        }
-
-        /* ==========================================================================
-           TAB 2: TANYA KATING & BEPANDERAN (X / TWITTER LIGHT TIMELINE)
-           ========================================================================== */
-        .timeline-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 22px;
-            align-items: start;
-        }
-
-        @media (min-width: 920px) {
-            .timeline-layout {
-                grid-template-columns: 1fr 320px;
-            }
-        }
-
-        /* Compose Tweet/Thread Box */
-        .composer-card {
-            padding: 18px;
-            margin-bottom: 16px;
-            background-color: var(--white);
-        }
-
-        .composer-top {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-        }
-
-        .avatar-circle {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background-color: var(--cream);
-            border: 1px solid var(--beige);
-            color: var(--ocean);
-            font-weight: 700;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .avatar-circle.kating {
-            background-color: var(--ocean);
-            color: var(--cream);
-            border-color: var(--ocean);
-        }
-
-        .composer-fields {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .composer-meta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .input-clean, .select-clean, .textarea-clean {
-            background-color: var(--alabaster);
-            border: 1px solid var(--border-hairline);
-            border-radius: 12px;
-            padding: 9px 12px;
-            font-family: inherit;
-            font-size: 13.5px;
-            color: var(--text-main);
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .input-clean:focus, .select-clean:focus, .textarea-clean:focus {
-            outline: none;
-            border-color: var(--ocean);
-            background-color: var(--white);
-        }
-
-        .textarea-clean {
-            width: 100%;
-            resize: vertical;
-            min-height: 78px;
-            line-height: 1.5;
-        }
-
-        .composer-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-hairline);
-        }
-
-        /* Filter Pill Strip */
-        .filter-strip {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 14px;
-            scrollbar-width: none;
-        }
-
-        .filter-strip::-webkit-scrollbar {
-            display: none;
-        }
-
-        .filter-chip {
-            background-color: var(--white);
-            border: 1px solid var(--border-hairline);
-            color: var(--text-secondary);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-
-        .filter-chip:hover {
-            border-color: var(--ocean);
-            color: var(--ocean);
-        }
-
-        .filter-chip.active {
-            background-color: var(--ocean);
-            color: var(--white);
-            border-color: var(--ocean);
-        }
-
-        /* X / Twitter Style Thread Card */
-        .tweet-card {
-            background-color: var(--white);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow-xs);
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        .tweet-card:hover {
-            border-color: var(--border-strong);
-            box-shadow: var(--shadow-card);
-        }
-
-        .tweet-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .tweet-author-wrap {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            min-width: 0;
-        }
-
-        .tweet-author-meta {
-            min-width: 0;
-        }
-
-        .tweet-name-line {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .tweet-author-name {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .role-badge {
-            font-size: 10.5px;
-            font-weight: 700;
-            padding: 1.5px 8px;
-            border-radius: 999px;
-            background-color: var(--cream);
-            color: var(--ocean);
-            border: 1px solid var(--border-hairline);
-        }
-
-        .role-badge.kating-badge {
-            background-color: var(--ocean);
-            color: var(--cream);
-            border-color: var(--ocean);
-        }
-
-        .tweet-handle-time {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 1px;
-        }
-
-        .tweet-tag-pill {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background-color: var(--alabaster);
-            color: var(--ocean);
-            border: 1px solid var(--border-hairline);
-            flex-shrink: 0;
-            cursor: pointer;
-        }
-
-        .tweet-content {
-            font-size: 14.5px;
-            color: var(--text-main);
-            line-height: 1.6;
-            margin: 12px 0 14px;
-            white-space: pre-line;
-        }
-
-        /* X / Twitter Action Bar */
-        .tweet-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 420px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(196, 188, 176, 0.32);
-        }
-
-        .tweet-action-btn {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 12.5px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            padding: 5px 8px;
-            border-radius: 8px;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .tweet-action-btn:hover {
-            background-color: var(--cream-soft);
-            color: var(--ocean);
-        }
-
-        .tweet-action-btn.liked {
-            color: var(--rose);
-        }
-
-        .tweet-action-btn.reposted {
-            color: var(--emerald);
-        }
-
-        .tweet-action-btn.saved {
-            color: var(--ocean);
-            font-weight: 700;
-        }
-
-        /* Nested Kating & Student Replies Box */
-        .replies-Thread-box {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px dashed var(--border-hairline);
-        }
-
-        .reply-item {
-            display: flex;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: 14px;
-            background-color: var(--alabaster);
-            border: 1px solid rgba(196, 188, 176, 0.38);
-            margin-bottom: 8px;
-        }
-
-        .reply-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background-color: var(--cream);
-            color: var(--ocean);
-            font-size: 11px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .reply-avatar.kating {
-            background-color: var(--ocean);
-            color: var(--cream);
-        }
-
-        .reply-body {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .reply-header {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 3px;
-        }
-
-        .reply-author {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .reply-text {
-            font-size: 13px;
-            color: var(--text-main);
-            line-height: 1.5;
-        }
-
-        .inline-reply-form {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-
-        /* iOS Switch */
-        .ios-toggle-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .ios-switch {
-            position: relative;
-            display: inline-block;
-            width: 38px;
-            height: 22px;
-        }
-
-        .ios-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .ios-slider {
-            position: absolute;
-            inset: 0;
-            background-color: var(--beige);
-            border-radius: 999px;
-            transition: 0.22s;
-        }
-
-        .ios-slider::before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 3px;
-            bottom: 3px;
-            background-color: var(--white);
-            border-radius: 50%;
-            transition: 0.22s;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-        }
-
-        .ios-switch input:checked + .ios-slider {
-            background-color: var(--ocean);
-        }
-
-        .ios-switch input:checked + .ios-slider::before {
-            transform: translateX(16px);
-        }
-
-        /* ==========================================================================
-           MOBILE BOTTOM NAVIGATION BAR (APPLE iOS TAB BAR)
-           ========================================================================== */
-        .mobile-tabbar {
+        /* Mobile Bottom Bar */
+        .mobile-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             z-index: 45;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-hairline);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--line);
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+            grid-template-columns: repeat(4, 1fr);
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
         }
 
-        @media (min-width: 860px) {
-            .mobile-tabbar {
+        @media (min-width: 680px) {
+            .mobile-nav {
                 display: none;
             }
         }
 
-        .mob-tab-btn {
-            background: none;
-            border: none;
-            padding: 6px 4px;
-            border-radius: 12px;
+        .mob-link {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
-            color: var(--text-muted);
-            font-size: 10px;
+            padding: 6px 4px;
+            font-size: 12px !important;
+            font-weight: 500;
+            color: var(--muted);
+            border-radius: 8px;
+        }
+
+        .mob-link.active {
+            color: var(--ocean);
             font-weight: 600;
+            background-color: var(--surface);
+        }
+
+        /* ==========================================================================
+           PAGE VIEWS & SPACIOUS TYPOGRAPHY
+           ========================================================================== */
+        .view-page {
+            display: none;
+            padding: 64px 0 100px;
+        }
+
+        .view-page.active {
+            display: block;
+        }
+
+        .kicker {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.02em;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .page-title {
+            font-size: clamp(28px, 4.5vw, 40px);
+            font-weight: 600;
+            color: var(--ocean);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .page-lead {
+            font-size: 17px;
+            color: var(--muted);
+            line-height: 1.75;
+            max-width: 640px;
+            margin-bottom: 36px;
+        }
+
+        /* Clean Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            background-color: var(--ocean);
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px !important;
+            font-weight: 500;
+            transition: background-color 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ocean-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--cream);
+            color: var(--ocean);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px !important;
+            font-weight: 500;
+            transition: background-color 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: #E4DDD1;
+        }
+
+        /* ==========================================================================
+           BERANDA: SPACIOUS DIRECTORY & RECENT CONVERSATIONS
+           ========================================================================== */
+        .hero-block {
+            padding: 12px 0 64px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-block {
+            margin-top: 64px;
+        }
+
+        .section-heading {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 16px;
+        }
+
+        .directory-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .directory-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--line);
             cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .directory-row:hover {
+            opacity: 0.75;
+        }
+
+        .directory-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .directory-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--ocean);
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .directory-desc {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .directory-arrow {
+            font-size: 16px;
+            color: var(--ocean);
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================================
+           TANYA KATING: SPACIOUS NATURAL CONVERSATION STREAM
+           ========================================================================== */
+        .compose-block {
+            padding: 28px 0 36px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 32px;
+        }
+
+        .compose-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 560px) {
+            .compose-grid {
+                grid-template-columns: 1fr 180px 180px;
+            }
+        }
+
+        .field-input, .field-select {
+            width: 100%;
+            min-width: 0;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .field-input:focus, .field-select:focus, .field-textarea:focus {
+            border-color: var(--ocean);
+            background-color: var(--bg);
+        }
+
+        .field-textarea {
+            width: 100%;
+            min-width: 0;
+            min-height: 104px;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            color: var(--ink);
+            resize: vertical;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .compose-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .compose-hint {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px !important;
+            font-weight: 500;
+            color: var(--muted);
+            background-color: var(--surface);
+            white-space: nowrap;
             transition: all 0.15s ease;
         }
 
-        .mob-tab-btn.active {
+        .filter-tab:hover {
             color: var(--ocean);
-            background-color: var(--cream-soft);
-            font-weight: 700;
         }
 
-        /* Toast & Modal */
-        .toast-popup {
-            position: fixed;
-            bottom: 84px;
-            right: 16px;
-            z-index: 60;
+        .filter-tab.active {
             background-color: var(--ocean);
-            color: var(--white);
-            padding: 12px 18px;
-            border-radius: 14px;
-            box-shadow: var(--shadow-float);
-            font-size: 12.5px;
-            font-weight: 600;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            max-width: 340px;
+            color: #FFFFFF;
         }
 
-        .toast-popup.show {
+        /* Individual Thread Row */
+        .thread-item {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .thread-layout {
             display: flex;
-            animation: fadeInView 0.2s ease-out;
+            align-items: flex-start;
+            gap: 16px;
+            min-width: 0;
         }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 55;
-            background-color: rgba(24, 32, 56, 0.35);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            display: none;
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--cream);
+            color: var(--ocean);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
         }
 
-        .modal-backdrop.show {
+        .thread-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .thread-meta {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .thread-author {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .thread-role {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ocean);
+            background-color: var(--cream);
+            padding: 1px 9px;
+            border-radius: 999px;
+        }
+
+        .thread-handle {
+            font-size: 13px;
+            color: var(--subtle);
+        }
+
+        .thread-body {
+            font-size: 16px;
+            line-height: 1.72;
+            color: var(--ink);
+            margin-bottom: 16px;
+            white-space: pre-line;
+        }
+
+        .thread-footer {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .action-link {
+            font-size: 13px !important;
+            font-weight: 500;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 0;
+            transition: color 0.15s ease;
+        }
+
+        .action-link:hover {
+            color: var(--ocean);
+        }
+
+        .action-link.liked {
+            color: var(--ocean);
+            font-weight: 600;
+        }
+
+        /* Nested Replies with Clean Vertical Line */
+        .replies-list {
+            margin-top: 20px;
+            padding-left: 20px;
+            border-left: 1px solid #E6E1D8;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .reply-node {
+            min-width: 0;
+        }
+
+        .reply-meta {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .reply-author {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .reply-text {
+            font-size: 15px;
+            line-height: 1.68;
+            color: #2E3548;
+        }
+
+        /* Inline Reply Box (16px font to prevent iOS zoom) */
+        .reply-form {
+            margin-top: 18px;
+            padding-top: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .reply-form.open {
             display: flex;
         }
 
-        .modal-box {
-            background-color: var(--white);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-xl);
-            max-width: 440px;
-            width: 100%;
-            padding: 24px;
-            box-shadow: var(--shadow-float);
+        .reply-form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        footer.site-footer {
-            margin-top: 56px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border-hairline);
+        /* ==========================================================================
+           PELUANG & ARSIP: CLEAN SPACIOUS LISTS
+           ========================================================================== */
+        .list-divider-top {
+            border-top: 1px solid var(--line);
+        }
+
+        .item-row {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .item-row {
+                flex-direction: row;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 32px;
+            }
+        }
+
+        .item-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .item-tag {
+            background-color: var(--cream);
+            color: var(--ocean);
+            padding: 1px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .item-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--ocean);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .item-desc {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .item-action {
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        .link-subtle {
+            font-size: 14px !important;
+            font-weight: 500;
+            color: var(--ocean);
+            border-bottom: 1px solid var(--beige);
+            padding-bottom: 2px;
+            transition: border-color 0.15s ease;
+        }
+
+        .link-subtle:hover {
+            border-color: var(--ocean);
+        }
+
+        /* Minimal Footer */
+        .site-footer {
+            margin-top: 80px;
+            padding: 36px 0;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--muted);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
             gap: 12px;
-            font-size: 12px;
-            color: var(--text-secondary);
         }
     </style>
 </head>
 <body>
 
-    <!-- ================= TOP BULLETIN BAR (CREAM ACCENT) ================= -->
-    <div id="topBulletinBar" class="bulletin-bar">
-        <div class="container bulletin-inner">
-            <div class="bulletin-left">
-                <span class="badge-ocean">Info Kampus</span>
-                <span id="uiBulletinText" class="truncate-text">
-                    Selamat datang di Ekosistem Digital HIMA Psikologi FKIK ULM! Tanya kating &amp; bepanderan santai langsung di tab Tanya Kating.
-                </span>
-            </div>
-            <button onclick="switchTab('tanyakating')" style="background:none; border:none; color:var(--ocean); font-weight:700; font-size:11.5px; cursor:pointer; flex-shrink:0;">
-                Buka Tanya Kating →
-            </button>
-        </div>
-    </div>
-
-    <!-- ================= STICKY FROSTED HEADER ================= -->
+    <!-- ================= MINIMAL TOP HEADER ================= -->
     <header class="site-header">
         <div class="container header-inner">
-            <!-- Brand Identity -->
-            <button class="brand-btn" onclick="switchTab('beranda')">
-                <div class="psi-squircle">Ψ</div>
-                <div>
-                    <div class="brand-title-row">
-                        <span id="uiCabinetName" class="brand-name">HIMA Psikologi ULM</span>
-                        <span id="uiPeriodBadge" class="period-pill">2026/2027</span>
-                    </div>
-                    <span class="brand-sub">FKIK Universitas Lambung Mangkurat • Banjarbaru</span>
-                </div>
+            <button class="brand-link" onclick="navigate('beranda')">
+                <span class="brand-psi">Ψ</span>
+                <span class="brand-title">Karisma</span>
+                <span class="brand-subtitle">Psikologi ULM</span>
             </button>
 
-            <!-- Desktop Navigation -->
             <nav class="desktop-nav" aria-label="Navigasi Utama">
-                <button class="nav-pill-btn active" data-tab="beranda" onclick="switchTab('beranda')">
-                    Beranda
-                </button>
-                <button class="nav-pill-btn" data-tab="tanyakating" onclick="switchTab('tanyakating')">
-                    <span>Tanya Kating &amp; Bepanderan</span>
-                    <span class="nav-badge-count" id="navThreadBadge">12</span>
-                </button>
-                <button class="nav-pill-btn" data-tab="peluang" onclick="switchTab('peluang')">
-                    Pusat Peluang
-                </button>
-                <button class="nav-pill-btn" data-tab="arsip" onclick="switchTab('arsip')">
-                    Arsip GDrive
-                </button>
-                <button class="nav-pill-btn" data-tab="modular" onclick="switchTab('modular')">
-                    Modular
-                </button>
+                <button class="nav-link active" data-nav="beranda" onclick="navigate('beranda')">Beranda</button>
+                <button class="nav-link" data-nav="tanyakating" onclick="navigate('tanyakating')">Tanya Kating</button>
+                <button class="nav-link" data-nav="peluang" onclick="navigate('peluang')">Peluang</button>
+                <button class="nav-link" data-nav="arsip" onclick="navigate('arsip')">Arsip</button>
             </nav>
-
-            <!-- Active Students Indicator -->
-            <div class="header-right">
-                <div class="live-pill" title="Mahasiswa Psikologi ULM yang sedang online">
-                    <span class="pulse-dot"></span>
-                    <span>164 Aktif</span>
-                </div>
-            </div>
         </div>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
+    <!-- ================= MAIN CONTAINER ================= -->
     <main class="container">
 
         <!-- =================================================================
-             01. BERANDA (CLEAN WHITE APPLE-STYLE OVERVIEW)
+             1. BERANDA (CLEAN, SPACIOUS KARISMA PORTAL)
              ================================================================= -->
-        <section id="view-beranda" class="tab-view active">
-            
-            <!-- Clean White Hero Card -->
-            <div class="card hero-card">
-                <div class="hero-watermark">Ψ</div>
-                <span class="pill-cream">
-                    <span>✨</span>
-                    <span>Ekosistem Digital Mahasiswa Psikologi FKIK ULM</span>
-                </span>
-                <h1 class="hero-title">
-                    Satu ruang bersih untuk <span class="serif-accent" style="font-weight:400;">tanya kating</span>, berbagi arsip kuliah, &amp; bertumbuh bersama.
-                </h1>
-                <p class="hero-desc">
-                    Dirancang minimalis dan ramah di layar HP. Mulai dari tanya-jawab santai atau <em>bepanderan</em> bareng kakak tingkat, bank materi kuliah Semester 1–8 di Google Drive, hingga informasi beasiswa dan magang psikologi.
+        <section id="page-beranda" class="view-page active">
+            <div class="hero-block">
+                <span class="kicker">Himpunan Mahasiswa Psikologi · FKIK ULM</span>
+                <h1 class="page-title">Karisma Psikologi ULM</h1>
+                <p class="page-lead">
+                    Ruang percakapan mahasiswa lintas angkatan, informasi peluang akademik, serta repositori materi perkuliahan Psikologi Universitas Lambung Mangkurat.
                 </p>
-                <div class="hero-actions">
-                    <button class="btn-ocean" onclick="switchTab('tanyakating')">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                        <span>Masuk ke Tanya Kating &amp; Bepanderan</span>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="navigate('tanyakating')">
+                        Tanya Kating &amp; Bepanderan
                     </button>
-                    <button class="btn-outline" onclick="switchTab('arsip')">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-                        <span>Buka Bank Materi Kuliah</span>
+                    <button class="btn-secondary" onclick="navigate('arsip')">
+                        Buka Arsip Kuliah
                     </button>
                 </div>
+            </div>
 
-                <div class="metrics-grid">
-                    <div>
-                        <p class="metric-label">Mahasiswa Online</p>
-                        <p class="metric-val">164 <span style="font-size:12px; font-weight:500; color:var(--emerald);">Aktif</span></p>
+            <!-- Spacious Directory Rows -->
+            <div class="section-block">
+                <h2 class="section-heading">Direktori Ruang</h2>
+                <div class="directory-list">
+                    <div class="directory-row" onclick="navigate('tanyakating')">
+                        <div class="directory-main">
+                            <h3 class="directory-title">Tanya Kating &amp; Bepanderan</h3>
+                            <p class="directory-desc">
+                                Diskusi santai, tanya jawab perkuliahan, dan bepanderan harian mahasiswa Psikologi ULM lintas angkatan.
+                            </p>
+                        </div>
+                        <span class="directory-arrow">→</span>
                     </div>
-                    <div>
-                        <p class="metric-label">Obrolan Tanya Kating</p>
-                        <p class="metric-val" id="heroThreadCount">12 <span style="font-size:12px; font-weight:500; color:var(--text-secondary);">Utas Ramai</span></p>
+
+                    <div class="directory-row" onclick="navigate('peluang')">
+                        <div class="directory-main">
+                            <h3 class="directory-title">Peluang Akademik</h3>
+                            <p class="directory-desc">
+                                Informasi magang psikologi, beasiswa aktif, rekrutmen asisten riset dosen, serta kompetisi ilmiah.
+                            </p>
+                        </div>
+                        <span class="directory-arrow">→</span>
                     </div>
-                    <div>
-                        <p class="metric-label">Arsip Modul &amp; Jurnal</p>
-                        <p class="metric-val">340+ <span style="font-size:12px; font-weight:500; color:var(--text-secondary);">Dokumen</span></p>
-                    </div>
-                    <div>
-                        <p class="metric-label">Peluang Aktif</p>
-                        <p class="metric-val">6 <span style="font-size:12px; font-weight:500; color:var(--text-secondary);">Beasiswa/Magang</span></p>
+
+                    <div class="directory-row" onclick="navigate('arsip')">
+                        <div class="directory-main">
+                            <h3 class="directory-title">Arsip Materi</h3>
+                            <p class="directory-desc">
+                                Akses terpusat ke Google Drive materi kuliah Semester 1–8, modul praktikum, dan panduan penulisan ilmiah APA 7th.
+                            </p>
+                        </div>
+                        <span class="directory-arrow">→</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Live Preview of "Tanya Kating & Bepanderan" Right on Home -->
-            <div class="section-header">
-                <div>
-                    <p class="section-eyebrow">Timeline Mahasiswa Psikologi ULM</p>
-                    <h2 class="section-title">Sedang Ramai di <span class="serif-accent">Tanya Kating &amp; Bepanderan</span></h2>
+            <!-- Recent Conversations Preview -->
+            <div class="section-block">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+                    <h2 class="section-heading" style="margin-bottom:0;">Percakapan Terbaru</h2>
+                    <button class="link-subtle" onclick="navigate('tanyakating')">Lihat semua percakapan →</button>
                 </div>
-                <button class="btn-outline" style="padding:7px 14px; font-size:12px;" onclick="switchTab('tanyakating')">
-                    Lihat Semua Obrolan (12) →
-                </button>
-            </div>
-
-            <div id="homeTrendingThreads" class="grid-2">
-                <!-- Populated dynamically from the organic student threads -->
-            </div>
-
-            <!-- Three Clean Symbolic Pillars (Minimalist White Tribute to Reference Images) -->
-            <div class="section-header" style="margin-top: 12px;">
-                <div>
-                    <p class="section-eyebrow">Identitas &amp; Fasilitas Mahasiswa</p>
-                    <h2 class="section-title">Tiga Ruang <span class="serif-accent">Ekosistem</span> Kampus</h2>
-                </div>
-            </div>
-
-            <div class="grid-3">
-                <!-- Pillar 1: Tangga & Dinding Psi Kampus (Clean Light Tribute) -->
-                <article class="card card-hover" style=" overflow:hidden;">
-                    <div class="pillar-art">
-                        <svg viewBox="0 0 280 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="280" height="140" fill="#FAF9F6"/>
-                            <!-- Glass Block Architectural Grid on Right -->
-                            <g stroke="#E2DDD5" stroke-width="1" fill="#F4F1EA">
-                                <rect x="185" y="10" width="22" height="22" rx="3"/>
-                                <rect x="211" y="10" width="22" height="22" rx="3"/>
-                                <rect x="237" y="10" width="22" height="22" rx="3"/>
-                                <rect x="185" y="36" width="22" height="22" rx="3"/>
-                                <rect x="211" y="36" width="22" height="22" rx="3"/>
-                                <rect x="237" y="36" width="22" height="22" rx="3"/>
-                                <rect x="185" y="62" width="22" height="22" rx="3"/>
-                                <rect x="211" y="62" width="22" height="22" rx="3"/>
-                                <rect x="237" y="62" width="22" height="22" rx="3"/>
-                            </g>
-                            <!-- Iconic Deep Ocean Psi on Clean White Wall -->
-                            <text x="95" y="96" text-anchor="middle" fill="#2C365A" font-family="Georgia, serif" font-size="78">Ψ</text>
-                            <!-- Minimalist Stair Railing Lines -->
-                            <line x1="145" y1="140" x2="265" y2="55" stroke="#C4BCB0" stroke-width="2.5"/>
-                            <line x1="145" y1="110" x2="265" y2="25" stroke="#2C365A" stroke-width="2"/>
-                            <line x1="0" y1="126" x2="175" y2="126" stroke="#2C365A" stroke-width="4"/>
-                        </svg>
-                    </div>
-                    <div class="pillar-body">
-                        <span class="pill-cream">Repositori Kuliah</span>
-                        <h3 style="font-size:17px; font-weight:700; color:var(--ocean); margin:10px 0 6px;">Bank Materi &amp; Arsip Gedung Ψ</h3>
-                        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
-                            Kumpulan e-book, modul praktikum, kisi-kisi psikometri, dan panduan APA 7th dari Semester 1 sampai 8.
-                        </p>
-                        <button class="btn-outline" style="width:100%; padding:8px 12px; font-size:12px;" onclick="switchTab('arsip')">
-                            Buka Arsip Google Drive →
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Pillar 2: Mind & Thought Network (Clean Light Version) -->
-                <article class="card card-hover" style="overflow:hidden;">
-                    <div class="pillar-art">
-                        <svg viewBox="0 0 280 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="280" height="140" fill="#FAF9F6"/>
-                            <circle cx="140" cy="70" r="46" fill="#EEE8DF" stroke="#C4BCB0" stroke-width="1"/>
-                            <!-- Minimalist Neural / Thought Curves in Deep Ocean -->
-                            <path d="M108,72 C120,42 162,42 172,72 C158,96 122,96 108,72 Z" fill="none" stroke="#2C365A" stroke-width="1.6"/>
-                            <path d="M115,62 C135,38 168,54 164,80 C142,98 112,82 115,62 Z" fill="none" stroke="#56607A" stroke-width="1.2" stroke-dasharray="3 2"/>
-                            <circle cx="126" cy="64" r="3.5" fill="#2C365A"/>
-                            <circle cx="154" cy="60" r="3.5" fill="#2C365A"/>
-                            <circle cx="142" cy="82" r="3.5" fill="#2C365A"/>
-                        </svg>
-                    </div>
-                    <div class="pillar-body">
-                        <span class="pill-cream">Forum Mahasiswa</span>
-                        <h3 style="font-size:17px; font-weight:700; color:var(--ocean); margin:10px 0 6px;">Tanya Kating &amp; Bepanderan</h3>
-                        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
-                            Tempat maba dan mahasiswa aktif bertanya tips matkul, rekomendasi tempat nugas di Banjarbaru, atau sekadar sambat santai.
-                        </p>
-                        <button class="btn-ocean" style="width:100%; padding:8px 12px; font-size:12px;" onclick="switchTab('tanyakating')">
-                            Ikut Bepanderan Sekarang →
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Pillar 3: Warm Peer Support & Career Growth -->
-                <article class="card card-hover" style="overflow:hidden;">
-                    <div class="pillar-art">
-                        <svg viewBox="0 0 280 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="280" height="140" fill="#FAF9F6"/>
-                            <!-- Warm Minimalist Overlapping Support Aura -->
-                            <circle cx="126" cy="70" r="34" fill="#EEE8DF" stroke="#C4BCB0" stroke-width="1.2"/>
-                            <circle cx="156" cy="70" r="34" fill="#2C365A" fill-opacity="0.12" stroke="#2C365A" stroke-width="1.5"/>
-                            <path d="M141,58 C136,52 127,54 127,62 C127,71 141,79 141,84 C141,79 155,71 155,62 C155,54 146,52 141,58 Z" fill="#2C365A"/>
-                        </svg>
-                    </div>
-                    <div class="pillar-body">
-                        <span class="pill-cream">Karir &amp; Dukungan</span>
-                        <h3 style="font-size:17px; font-weight:700; color:var(--ocean); margin:10px 0 6px;">Info Beasiswa, Magang &amp; Sebaya</h3>
-                        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
-                            Update lowongan magang HR/PIO, rekrutmen asisten riset dosen, beasiswa aktif, serta ruang cerita sebaya yang aman.
-                        </p>
-                        <button class="btn-outline" style="width:100%; padding:8px 12px; font-size:12px;" onclick="switchTab('peluang')">
-                            Lihat Info Peluang →
-                        </button>
-                    </div>
-                </article>
+                <div id="homeRecentThreads" class="list-divider-top"></div>
             </div>
         </section>
 
 
         <!-- =================================================================
-             02. TANYA KATING & BEPANDERAN (X / TWITTER STUDENT TIMELINE)
+             2. TANYA KATING (SPACIOUS X / THREADS CONVERSATIONS)
              ================================================================= -->
-        <section id="view-tanyakating" class="tab-view">
-            <div class="section-header" style="margin-bottom: 18px;">
-                <div>
-                    <span class="pill-cream" style="margin-bottom: 6px;">💬 Timeline Bebas Mahasiswa &amp; Kating Psikologi ULM</span>
-                    <h2 class="section-title" style="font-size: clamp(24px, 4vw, 34px);">
-                        Tanya Kating &amp; <span class="serif-accent">Bepanderan</span>
-                    </h2>
-                    <p style="font-size: 13.5px; color: var(--text-secondary); margin-top: 4px;">
-                        Silakan bertanya mata kuliah secara formal, minta spill tempat makan/nugas di Banjarbaru, atau bepanderan santai pakai Bahasa Banjar &amp; Indonesia.
-                    </p>
+        <section id="page-tanyakating" class="view-page">
+            <span class="kicker">Forum Mahasiswa Lintas Angkatan</span>
+            <h1 class="page-title">Tanya Kating</h1>
+            <p class="page-lead">
+                Ruang tanya jawab santai &amp; bepanderan mahasiswa Psikologi ULM. Bebas menggunakan bahasa formal, santai, atau bahasa Banjar.
+            </p>
+
+            <!-- Spacious Compose Area -->
+            <div class="compose-block">
+                <div class="compose-grid">
+                    <input type="text" id="inputAuthorName" class="field-input" placeholder="Nama atau panggilan (kosongkan jika anonim)">
+                    <select id="inputAuthorRole" class="field-select">
+                        <option value="Maba '25">Maba '25</option>
+                        <option value="Mahasiswa '24">Mahasiswa '24</option>
+                        <option value="Kating '23">Kating '23</option>
+                        <option value="Kating '22">Kating '22</option>
+                        <option value="Anonim">Anonim</option>
+                    </select>
+                    <select id="inputThreadCategory" class="field-select">
+                        <option value="Kuliah & SKS">Kuliah &amp; SKS</option>
+                        <option value="Skripsi & JASP">Skripsi &amp; JASP</option>
+                        <option value="Kehidupan Kampus">Kehidupan Kampus</option>
+                    </select>
+                </div>
+                <textarea id="inputThreadBody" class="field-textarea" placeholder="Tulis pertanyaan buat kating atau mulai bepanderan di sini..."></textarea>
+                <div class="compose-actions">
+                    <span class="compose-hint">Gunakan bahasa yang nyaman &amp; saling menghargai.</span>
+                    <button class="btn-primary" onclick="submitNewThread()">Kirim Percakapan</button>
                 </div>
             </div>
 
-            <div class="timeline-layout">
-                <!-- MAIN TIMELINE COLUMN -->
-                <div>
-                    <!-- X/Twitter Style Compose Card -->
-                    <div class="card composer-card">
-                        <div class="composer-top">
-                            <div class="avatar-circle" id="composerAvatarPreview">M25</div>
-                            <div class="composer-fields">
-                                <div class="composer-meta-row">
-                                    <input type="text" id="postAuthorName" class="input-clean" placeholder="Nama / Panggilan (Contoh: Nabil / Maba)" style="flex: 1; min-width: 150px;">
-                                    <select id="postAuthorRole" class="select-clean" onchange="updateComposerAvatar()">
-                                        <option value="Maba '25">Maba '25</option>
-                                        <option value="Mahasiswa '24">Mahasiswa '24</option>
-                                        <option value="Kating '23">Kating '23</option>
-                                        <option value="Kating '22">Kating '22</option>
-                                    </select>
-                                    <select id="postTopicTag" class="select-clean">
-                                        <option value="#TanyaKating">#TanyaKating</option>
-                                        <option value="#Bepanderan">#Bepanderan</option>
-                                        <option value="#TipsKuliah">#TipsKuliah</option>
-                                        <option value="#InfoBanjarbaru">#InfoBanjarbaru</option>
-                                        <option value="#Sambatan">#Sambatan</option>
-                                    </select>
-                                </div>
-                                <textarea id="postBodyInput" class="textarea-clean" placeholder="Handak batakun apa lawan kating hari ini? Atau handak bepanderan santai aja? Tulis di sini..."></textarea>
-                            </div>
-                        </div>
-                        <div class="composer-footer">
-                            <label class="ios-toggle-label">
-                                <span class="ios-switch">
-                                    <input type="checkbox" id="postAnonCheckbox" onchange="updateComposerAvatar()">
-                                    <span class="ios-slider"></span>
-                                </span>
-                                <span>Sembunyikan Nama (Mode Anonim)</span>
-                            </label>
-                            <button class="btn-ocean" onclick="createNewThread()">
-                                <span>Kirim ke Timeline</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Search & Filter Strip -->
-                    <div style="margin-bottom: 12px;">
-                        <input type="text" id="threadSearchInput" class="input-clean" style="width: 100%; background-color: var(--white);" placeholder="🔍 Cari topik obrolan (contoh: biopsikologi, jasp, sungai ulin, laprak, magang)..." oninput="renderThreads()">
-                    </div>
-
-                    <div class="filter-strip" id="topicFilterStrip">
-                        <button class="filter-chip active" data-filter="ALL" onclick="setThreadFilter('ALL')">Semua Obrolan</button>
-                        <button class="filter-chip" data-filter="#TanyaKating" onclick="setThreadFilter('#TanyaKating')">#TanyaKating</button>
-                        <button class="filter-chip" data-filter="#Bepanderan" onclick="setThreadFilter('#Bepanderan')">#Bepanderan</button>
-                        <button class="filter-chip" data-filter="#TipsKuliah" onclick="setThreadFilter('#TipsKuliah')">#TipsKuliah</button>
-                        <button class="filter-chip" data-filter="#InfoBanjarbaru" onclick="setThreadFilter('#InfoBanjarbaru')">#InfoBanjarbaru</button>
-                        <button class="filter-chip" data-filter="#Sambatan" onclick="setThreadFilter('#Sambatan')">#Sambatan</button>
-                        <button class="filter-chip" data-filter="SAVED" onclick="setThreadFilter('SAVED')">★ Disimpan</button>
-                    </div>
-
-                    <!-- Timeline Feed Stream -->
-                    <div id="threadsFeedList">
-                        <!-- Populated by JavaScript -->
-                    </div>
-                </div>
-
-                <!-- RIGHT SIDEBAR: TRENDING BANJARBARU & KATING ONLINE -->
-                <aside style="display:flex; flex-direction:column; gap:16px;">
-                    <div class="card" style="padding: 20px;">
-                        <p class="section-eyebrow">Kating Siap Menjawab</p>
-                        <h3 style="font-size: 16px; font-weight: 700; color: var(--ocean); margin: 4px 0 12px;">Kakak Tingkat Aktif Sore Ini</h3>
-                        <div style="display:flex; flex-direction:column; gap:10px;">
-                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                                <div style="display:flex; align-items:center; gap:9px;">
-                                    <div class="avatar-circle kating" style="width:34px; height:34px; font-size:11px;">K22</div>
-                                    <div>
-                                        <p style="font-size:13px; font-weight:700; color:var(--text-main);">Kak Dimas '22</p>
-                                        <p style="font-size:11px; color:var(--text-secondary);">JASP, SPSS &amp; Psikometri</p>
-                                    </div>
-                                </div>
-                                <span class="pill-cream" style="font-size:10px;">Online</span>
-                            </div>
-
-                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                                <div style="display:flex; align-items:center; gap:9px;">
-                                    <div class="avatar-circle kating" style="width:34px; height:34px; font-size:11px;">K23</div>
-                                    <div>
-                                        <p style="font-size:13px; font-weight:700; color:var(--text-main);">Kak Alya '23</p>
-                                        <p style="font-size:11px; color:var(--text-secondary);">Biopsikologi &amp; Klinis</p>
-                                    </div>
-                                </div>
-                                <span class="pill-cream" style="font-size:10px;">Online</span>
-                            </div>
-
-                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                                <div style="display:flex; align-items:center; gap:9px;">
-                                    <div class="avatar-circle kating" style="width:34px; height:34px; font-size:11px;">K23</div>
-                                    <div>
-                                        <p style="font-size:13px; font-weight:700; color:var(--text-main);">Kak Farhan '23</p>
-                                        <p style="font-size:11px; color:var(--text-secondary);">Magang PIO &amp; Laprak</p>
-                                    </div>
-                                </div>
-                                <span class="pill-cream" style="font-size:10px;">Online</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card" style="padding: 20px; background-color: var(--alabaster);">
-                        <p class="section-eyebrow">Topik Bepanderan Populer</p>
-                        <h3 style="font-size: 16px; font-weight: 700; color: var(--ocean); margin: 4px 0 12px;">Trending di Psikologi ULM</h3>
-                        <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
-                            <button onclick="quickSearchTopic('Kalat')" style="text-align:left; background:var(--white); border:1px solid var(--border-hairline); padding:9px 12px; border-radius:12px; cursor:pointer;">
-                                <strong style="color:var(--ocean); display:block;">1. Buku Biopsikologi Kalat</strong>
-                                <span style="font-size:11px; color:var(--text-secondary);">Ramai dibahas Maba '25 &amp; Kating '23</span>
-                            </button>
-                            <button onclick="quickSearchTopic('JASP')" style="text-align:left; background:var(--white); border:1px solid var(--border-hairline); padding:9px 12px; border-radius:12px; cursor:pointer;">
-                                <strong style="color:var(--ocean); display:block;">2. Uji Normalitas JASP p &lt; 0.001</strong>
-                                <span style="font-size:11px; color:var(--text-secondary);">Perjuangan olah data statistik</span>
-                            </button>
-                            <button onclick="quickSearchTopic('Sungai Ulin')" style="text-align:left; background:var(--white); border:1px solid var(--border-hairline); padding:9px 12px; border-radius:12px; cursor:pointer;">
-                                <strong style="color:var(--ocean); display:block;">3. Kuliner Hujan Sungai Ulin &amp; Bjb</strong>
-                                <span style="font-size:11px; color:var(--text-secondary);">Rekomendasi mie bancir &amp; warung acil</span>
-                            </button>
-                            <button onclick="quickSearchTopic('Swallow')" style="text-align:left; background:var(--white); border:1px solid var(--border-hairline); padding:9px 12px; border-radius:12px; cursor:pointer;">
-                                <strong style="color:var(--ocean); display:block;">4. Misteri Sandal Swallow Tangga Ψ</strong>
-                                <span style="font-size:11px; color:var(--text-secondary);">Hilang sebelah depan gedung kampus</span>
-                            </button>
-                        </div>
-                    </div>
-                </aside>
+            <!-- Category Filters -->
+            <div class="filter-bar" id="threadFilterBar">
+                <button class="filter-tab active" data-cat="Semua" onclick="filterThreads('Semua')">Semua</button>
+                <button class="filter-tab" data-cat="Kuliah & SKS" onclick="filterThreads('Kuliah & SKS')">Kuliah &amp; SKS</button>
+                <button class="filter-tab" data-cat="Skripsi & JASP" onclick="filterThreads('Skripsi & JASP')">Skripsi &amp; JASP</button>
+                <button class="filter-tab" data-cat="Kehidupan Kampus" onclick="filterThreads('Kehidupan Kampus')">Kehidupan Kampus</button>
             </div>
+
+            <!-- Threads List -->
+            <div id="threadsContainer" class="list-divider-top"></div>
         </section>
 
 
         <!-- =================================================================
-             03. PUSAT PELUANG (SCHOLARSHIPS, INTERNSHIPS, COMPETITIONS)
+             3. PELUANG (ACADEMIC & CAREER HUB)
              ================================================================= -->
-        <section id="view-peluang" class="tab-view">
-            <div class="section-header">
-                <div>
-                    <p class="section-eyebrow">Academic &amp; Career Hub</p>
-                    <h2 class="section-title">Pusat <span class="serif-accent">Peluang</span> Mahasiswa</h2>
-                </div>
-                <input type="text" id="oppSearchInput" class="input-clean" style="min-width:240px; background:var(--white);" placeholder="Cari beasiswa, magang PIO, riset..." oninput="renderOpportunities()">
+        <section id="page-peluang" class="view-page">
+            <span class="kicker">Informasi Akademik &amp; Karir</span>
+            <h1 class="page-title">Peluang Mahasiswa</h1>
+            <p class="page-lead">
+                Daftar magang, beasiswa, rekrutmen asisten riset dosen, dan kompetisi ilmiah bagi mahasiswa Psikologi FKIK ULM.
+            </p>
+
+            <div class="filter-bar" id="oppFilterBar" style="margin-bottom: 24px;">
+                <button class="filter-tab active" data-opp="Semua" onclick="filterOpportunities('Semua')">Semua</button>
+                <button class="filter-tab" data-opp="Magang" onclick="filterOpportunities('Magang')">Magang</button>
+                <button class="filter-tab" data-opp="Beasiswa" onclick="filterOpportunities('Beasiswa')">Beasiswa</button>
+                <button class="filter-tab" data-opp="Riset & Lomba" onclick="filterOpportunities('Riset & Lomba')">Riset &amp; Lomba</button>
             </div>
 
-            <div class="filter-strip">
-                <button class="filter-chip active" data-opp="ALL" onclick="setOppFilter('ALL')">Semua Kategori</button>
-                <button class="filter-chip" data-opp="Beasiswa" onclick="setOppFilter('Beasiswa')">Beasiswa</button>
-                <button class="filter-chip" data-opp="Magang PIO/Klinis" onclick="setOppFilter('Magang PIO/Klinis')">Magang PIO/Klinis</button>
-                <button class="filter-chip" data-opp="Lomba & Riset" onclick="setOppFilter('Lomba & Riset')">Lomba &amp; Asisten Riset</button>
-            </div>
-
-            <div id="oppCardsGrid" class="grid-3">
-                <!-- Populated by JS -->
-            </div>
+            <div id="opportunitiesContainer" class="list-divider-top"></div>
         </section>
 
 
         <!-- =================================================================
-             04. ARSIP DIGITAL (GOOGLE DRIVE REPOSITORY)
+             4. ARSIP (GOOGLE DRIVE REPOSITORY)
              ================================================================= -->
-        <section id="view-arsip" class="tab-view">
-            <div class="card" style="padding: 24px; margin-bottom: 22px; background-color: var(--alabaster); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-                <div style="max-width: 640px;">
-                    <span class="pill-cream">Terintegrasi Google Drive HIMA</span>
-                    <h2 class="section-title" style="margin-top:8px;">Repositori Materi Kuliah &amp; <span class="serif-accent">Arsip</span></h2>
-                    <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px;">
-                        Akses cepat ke e-book psikologi, modul praktikum Semester 1–8, panduan sitasi APA 7th, dan berkas administrasi mahasiswa tanpa takut link tenggelam di grup chat.
-                    </p>
-                </div>
-                <a id="masterDriveAnchor" href="https://drive.google.com" target="_blank" rel="noopener" class="btn-ocean">
-                    <span>Buka Folder Induk Google Drive ↗</span>
-                </a>
+        <section id="page-arsip" class="view-page">
+            <span class="kicker">Repositori Terpusat</span>
+            <h1 class="page-title">Arsip Materi Kuliah</h1>
+            <p class="page-lead">
+                Kumpulan literatur perkuliahan Semester 1–8, modul praktikum, panduan sitasi APA 7th, dan berkas administrasi di Google Drive.
+            </p>
+
+            <div style="margin-bottom: 32px;">
+                <input type="text" id="archiveSearchInput" class="field-input" placeholder="Cari mata kuliah, semester, atau dokumen (misal: Kalat, JASP, APA 7th)..." oninput="renderArchives()">
             </div>
 
-            <div style="margin-bottom: 16px;">
-                <input type="text" id="archiveSearchInput" class="input-clean" style="width:100%; background:var(--white);" placeholder="🔍 Cari mata kuliah, semester, e-book Kalat, atau panduan APA 7th..." oninput="renderArchives()">
-            </div>
-
-            <div id="archiveCardsGrid" class="grid-3">
-                <!-- Populated by JS -->
-            </div>
+            <div id="archivesContainer" class="list-divider-top"></div>
         </section>
 
-
-        <!-- =================================================================
-             05. KENDALI MODULAR (CROSS-PERIOD ADMIN PANEL)
-             ================================================================= -->
-        <section id="view-modular" class="tab-view">
-            <div class="section-header">
-                <div>
-                    <p class="section-eyebrow">Sistem Berkelanjutan Lintas Periode</p>
-                    <h2 class="section-title">Panel Kendali <span class="serif-accent">Modular</span></h2>
-                </div>
-            </div>
-
-            <div class="grid-2">
-                <div class="card" style="padding: 24px;">
-                    <h3 style="font-size:16px; font-weight:700; color:var(--ocean); margin-bottom:14px;">Pengaturan Identitas &amp; Link Terpusat</h3>
-                    <div style="display:flex; flex-direction:column; gap:12px;">
-                        <div>
-                            <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Nama Organisasi / Header</label>
-                            <input type="text" id="cfgCabinetInput" class="input-clean" style="width:100%;" value="HIMA Psikologi ULM">
-                        </div>
-                        <div>
-                            <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Tahun Periode</label>
-                            <input type="text" id="cfgPeriodInput" class="input-clean" style="width:100%;" value="2026/2027">
-                        </div>
-                        <div>
-                            <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Pengumuman Bar Atas</label>
-                            <input type="text" id="cfgBulletinInput" class="input-clean" style="width:100%;" value="Selamat datang di Ekosistem Digital HIMA Psikologi FKIK ULM! Tanya kating & bepanderan santai langsung di tab Tanya Kating.">
-                        </div>
-                        <div>
-                            <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:4px;">Tautan Google Drive Utama</label>
-                            <input type="url" id="cfgDriveInput" class="input-clean" style="width:100%;" value="https://drive.google.com">
-                        </div>
-                        <div style="padding-top:6px;">
-                            <button class="btn-ocean" onclick="saveModularConfig()">Simpan &amp; Terapkan Perubahan</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card" style="padding: 24px; background-color: var(--alabaster);">
-                    <p class="section-eyebrow">Panduan Desain Minimalis</p>
-                    <h3 style="font-size:16px; font-weight:700; color:var(--ocean); margin:4px 0 10px;">Komposisi Warna 85% Putih : 15% Aksen</h3>
-                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
-                        Seluruh antarmuka menggunakan kanvas putih bersih (<code>#FFFFFF</code>) agar ramah di mata saat dibuka lewat HP, dengan 3 warna aksen dari palet referensi:
-                    </p>
-                    <div style="display:flex; flex-direction:column; gap:10px;">
-                        <div style="display:flex; align-items:center; gap:12px; background:var(--white); padding:10px 14px; border-radius:12px; border:1px solid var(--border-hairline);">
-                            <span style="width:28px; height:28px; border-radius:8px; background:#2C365A; flex-shrink:0;"></span>
-                            <div>
-                                <strong style="font-size:13px; color:var(--ocean);">Deep Ocean (#2C365A)</strong>
-                                <p style="font-size:11px; color:var(--text-secondary);">Tombol utama, badge Kating, &amp; simbol Ψ</p>
-                            </div>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:12px; background:var(--white); padding:10px 14px; border-radius:12px; border:1px solid var(--border-hairline);">
-                            <span style="width:28px; height:28px; border-radius:8px; background:#EEE8DF; border:1px solid #C4BCB0; flex-shrink:0;"></span>
-                            <div>
-                                <strong style="font-size:13px; color:var(--ocean);">Soft Cream (#EEE8DF)</strong>
-                                <p style="font-size:11px; color:var(--text-secondary);">Pill kategori, avatar maba, &amp; bar buletin</p>
-                            </div>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:12px; background:var(--white); padding:10px 14px; border-radius:12px; border:1px solid var(--border-hairline);">
-                            <span style="width:28px; height:28px; border-radius:8px; background:#C4BCB0; flex-shrink:0;"></span>
-                            <div>
-                                <strong style="font-size:13px; color:var(--ocean);">Warm Beige (#C4BCB0)</strong>
-                                <p style="font-size:11px; color:var(--text-secondary);">Garis tepi tipis (1px solid hairline divider)</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
+        <!-- ================= FOOTER ================= -->
         <footer class="site-footer">
-            <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-family:var(--font-serif); font-size:18px; color:var(--ocean);">Ψ</span>
-                <strong style="color:var(--ocean);">HIMA Psikologi FKIK ULM</strong>
-                <span>• Banjarbaru, Kalimantan Selatan</span>
-            </div>
-            <div class="mono-tag">karismahimapsi-ulm.my.id</div>
+            <div>Ψ Karisma — HIMA Psikologi FKIK ULM</div>
+            <div>Banjarbaru, Kalimantan Selatan</div>
         </footer>
 
     </main>
 
-    <!-- ================= MOBILE BOTTOM NAVIGATION BAR (iOS STYLE) ================= -->
-    <nav class="mobile-tabbar" aria-label="Navigasi Bawah Mobile">
-        <button class="mob-tab-btn active" data-mob="beranda" onclick="switchTab('beranda')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span>Beranda</span>
-        </button>
-        <button class="mob-tab-btn" data-mob="tanyakating" onclick="switchTab('tanyakating')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            <span>Tanya Kating</span>
-        </button>
-        <button class="mob-tab-btn" data-mob="peluang" onclick="switchTab('peluang')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <span>Peluang</span>
-        </button>
-        <button class="mob-tab-btn" data-mob="arsip" onclick="switchTab('arsip')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-            <span>Arsip</span>
-        </button>
-        <button class="mob-tab-btn" data-mob="modular" onclick="switchTab('modular')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            <span>Modular</span>
-        </button>
+    <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+    <nav class="mobile-nav" aria-label="Navigasi Bawah">
+        <button class="mob-link active" data-mob="beranda" onclick="navigate('beranda')">Beranda</button>
+        <button class="mob-link" data-mob="tanyakating" onclick="navigate('tanyakating')">Tanya Kating</button>
+        <button class="mob-link" data-mob="peluang" onclick="navigate('peluang')">Peluang</button>
+        <button class="mob-link" data-mob="arsip" onclick="navigate('arsip')">Arsip</button>
     </nav>
 
-    <!-- ================= MODAL DIALOG ================= -->
-    <div id="appModal" class="modal-backdrop">
-        <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
-                <div>
-                    <span class="pill-cream" style="font-size:10px;">Formulir Cepat</span>
-                    <h3 id="modalTitle" style="font-size:18px; font-weight:700; color:var(--ocean); margin-top:6px;">Detail Peluang</h3>
-                </div>
-                <button onclick="closeModal()" style="background:var(--alabaster); border:1px solid var(--border-hairline); width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
-            </div>
-            <p id="modalDesc" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
-                Silakan isi nama dan kontak untuk melanjutkan pendaftaran atau simpan pengingat.
-            </p>
-            <input type="text" id="modalUserInput" class="input-clean" style="width:100%; margin-bottom:10px;" placeholder="Nama Lengkap & Angkatan">
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-                <button class="btn-outline" onclick="closeModal()">Tutup</button>
-                <button class="btn-ocean" onclick="submitModal()">Konfirmasi</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="appToast" class="toast-popup">
-        <span style="width:20px; height:20px; border-radius:50%; background:var(--cream); color:var(--ocean); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700;">✓</span>
-        <span id="appToastMsg">Berhasil disimpan</span>
-    </div>
-
-    <!-- ================= APPLICATION LOGIC ================= -->
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
         /* ==========================================================================
-           12 RICH, AUTHENTIC STUDENT & KATING THREADS (100% RANDOM ORGANIC BANTER,
-           FORMAL + CASUAL + BAHASA BANJAR MIX — ZERO PROKER ADS)
+           12 NATURAL, ORGANIC STUDENT & KATING CONVERSATIONS
+           (Formal + Casual + Bahasa Banjar Mix — Zero Proker/Event Spam)
            ========================================================================== */
-        let studentThreads = [
+        const threadsData = [
             {
                 id: 1,
                 author: "Rizky Pratama",
                 handle: "@rizky_psy25",
                 initials: "RP",
                 role: "Maba '25",
-                isKating: false,
-                time: "14 menit lalu",
-                tag: "#TanyaKating",
-                content: "Permisi kak, ulun maba angkatan 25 izin bertanya. Untuk mata kuliah Biopsikologi itu lebih baik beli buku fisik Kalat atau pakai e-book saja ya kak? Terus apakah ada tips menghafal bagian saraf dan lobus otak biar kada tertukar pas kuis? Terima kasih sebelumnya kak 🙏",
-                likes: 42,
+                time: "18m",
+                category: "Kuliah & SKS",
+                body: "Permisi kak, ulun maba 25 izin bertanya. Untuk mata kuliah Biopsikologi itu sebaiknya beli buku fisik Kalat atau cukup pakai PDF saja ya kak? Kalau di sekitaran Banjarbaru ada tempat beli buku bekas kating kah? Terima kasih sebelumnya kak.",
+                likes: 24,
                 liked: false,
-                reposts: 9,
-                reposted: false,
-                saved: true,
-                repliesOpen: true,
                 replies: [
                     {
                         author: "Kak Alya",
                         role: "Kating '23",
-                        isKating: true,
-                        time: "10 menit lalu",
-                        text: "Saran kaka pakai e-book aja dulu ding, di tab Arsip GDrive atas sudah ada PDF Kalat bahasa Indonesia & Inggris. Duitnya ditabung aja buat jilid laprak semester depan wkwk."
+                        time: "12m",
+                        text: "Pakai PDF aja dulu ding, di menu Arsip web ini sudah ada e-book Kalat edisi bahasa Indonesia lawan Inggris. Uangnya bisa disimpan buat keperluan praktikum semester depan."
                     },
                     {
                         author: "Kak Farhan",
-                        role: "Kating '23",
-                        isKating: true,
-                        time: "6 menit lalu",
-                        text: "Amun handak lakas hafal bagian lobus (Frontal, Parietal, Occipital, Temporal), gambar sendiri pakai spidol warna-warni di kertas HVS ding. Nyaman banar ingatannya pas ujian!"
-                    },
-                    {
-                        author: "Nadia",
-                        role: "Mahasiswa '24",
-                        isKating: false,
-                        time: "2 menit lalu",
-                        text: "Setuju lawan kaka di atas! Sama tonton animasi 3D Brain di YouTube 10 menit sebelum masuk kelas, auto paham jalur neurotransmiter."
+                        role: "Kating '22",
+                        time: "7m",
+                        text: "Kalau lebih nyaman baca buku cetak, ampun kaka masih ada nah di kost Sungai Ulin. Esok habis kelas siang temui di gazebo aja mun handak minjam sampai UAS."
                     }
                 ]
             },
             {
                 id: 2,
-                author: "Bubuhan Kost Sungai Ulin",
-                handle: "@anak_kost_bjb",
-                initials: "SU",
-                role: "Mahasiswa '24",
-                isKating: false,
-                time: "35 menit lalu",
-                tag: "#Bepanderan",
-                content: "Hujan deras banar di Banjarbaru sore ini, mana perut lapar hendak bulik ke kost daerah Sungai Ulin macet pulang. Bubuhan pian biasanya makan apa lah yang nyaman, berkuah hangat, dan ramah di dompet tanggal tua pas hujan kaya ini? Spill warung langganan pang 🤤🌧️",
-                likes: 58,
-                liked: true,
-                reposts: 14,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
+                author: "Pejuang Revisi",
+                handle: "@skripsi_tengahmalam",
+                initials: "PR",
+                role: "Kating '22",
+                time: "42m",
+                category: "Skripsi & JASP",
+                body: "Jam setengah dua malam masih menatap layar JASP gara-gara uji normalitas Shapiro-Wilk dapat p < .001 terus. Padahal responden sudah 140 orang lebih. Ini langsung gas uji non-parametrik Spearman rho aja kah bubuhan?",
+                likes: 39,
+                liked: false,
                 replies: [
                     {
                         author: "Kak Dimas",
                         role: "Kating '22",
-                        isKating: true,
-                        time: "28 menit lalu",
-                        text: "Mie Bancir dekat bundaran atau Soto Acil belakang kampus tiada lawan sih pas hujan dingin kaya ini. Tambah perkedel panas dua biji, nyaman banar!"
+                        time: "30m",
+                        text: "Langsung gas Spearman rho aja wal ai. Di penelitian psikologi data miring sedikit itu lumrah banar karena variabel psikologis jarang berdistribusi normal sempurna. Yang penting lampirkan hasil uji asumsinya di bab hasil."
                     },
                     {
-                        author: "Dawi",
+                        author: "Nadia",
                         role: "Mahasiswa '24",
-                        isKating: false,
-                        time: "19 menit lalu",
-                        text: "Amun mager keluar kost kena macet Sungai Ulin, masak Indomie kuah kari ayam pakai hintalu dua biji + irisan lombok rawit aja sudah paling bener 😂"
-                    },
-                    {
-                        author: "Lita",
-                        role: "Maba '25",
-                        isKating: false,
-                        time: "11 menit lalu",
-                        text: "Bakso bakar sama kuah hangat dekat Karang Anyar nyaman jua kak, porsinya banyak hagan mahasiswa kelaparan habis kelas sore."
+                        time: "19m",
+                        text: "Semangat kak! Kami yang semester 3 melihat kating berjuang lawan JASP jadi ikut deg-degan buat praktikum psikometri nanti."
                     }
                 ]
             },
             {
                 id: 3,
-                author: "Pejuang Statistik",
-                handle: "@anonim_jasp",
-                initials: "Ψ",
+                author: "Nabil",
+                handle: "@nabil_bjb",
+                initials: "NB",
                 role: "Mahasiswa '24",
-                isKating: false,
-                time: "1 jam lalu",
-                tag: "#TanyaKating",
-                content: "Kak tolonggg 😭 ini uji normalitas data kelompok kami di JASP kok p-value Shapiro-Wilk nya < 0.001 terus lah? Padahal sudah kami cek outliernya satu-satu. Kawa lah langsung pakai uji non-parametrik aja atau harus ditransformasi dulu datanya?",
-                likes: 37,
+                time: "1j",
+                category: "Kehidupan Kampus",
+                body: "Hujan deras banar di Banjarbaru habis keluar lab Psikometri 3 SKS, mana perut keroncongan. Bubuhan pian biasanya makan apa lah daerah Sungai Ulin atau Loktabat yang berkuah hangat tapi ramah di dompet akhir bulan?",
+                likes: 31,
                 liked: false,
-                reposts: 11,
-                reposted: false,
-                saved: true,
-                repliesOpen: true,
                 replies: [
-                    {
-                        author: "Kak Dimas",
-                        role: "Kating '22",
-                        isKating: true,
-                        time: "50 menit lalu",
-                        text: "Tenang jangan panik dulu wkwk. Kalau p < 0.001 berarti datanya memang tidak berdistribusi normal. Di penelitian psikologi itu wajar banar kok, langsung lanjut pakai non-parametrik aja (Mann-Whitney / Wilcoxon / Spearman tergantung hipotesis kalian)."
-                    },
                     {
                         author: "Kak Rika",
                         role: "Kating '23",
-                        isKating: true,
-                        time: "41 menit lalu",
-                        text: "Jangan lupa pas di bab pembahasan laprak nanti tetap dicantumkan tabel hasil uji normalitasnya ya, baru dikasih alasan kenapa beralih ke uji non-parametrik."
+                        time: "48m",
+                        text: "Soto Banjar dekat bundaran atau Mie Bancir hangat paling pas sudah pas hujan kaya ini. Tambah perkedel panas dua biji auto hilang pusing rumus reliabilitas."
+                    },
+                    {
+                        author: "Dawi",
+                        role: "Maba '25",
+                        time: "35m",
+                        text: "Amun koler basah-basahan keluar kost, rebus Indomie kuah kari pakai hintalu dua biji lawan cabe rawit aja kak, obat paling mujarab."
                     }
                 ]
             },
             {
                 id: 4,
-                author: "Mahasiswa Kurang Guring",
-                handle: "@overthinking_2am",
+                author: "Maba Kurang Guring",
+                handle: "@anonim_25",
                 initials: "MK",
                 role: "Maba '25",
-                isKating: false,
-                time: "2 jam lalu",
-                tag: "#Sambatan",
-                content: "Jam 2 subuh bukannya guring malah kepikiran kenapa tadi siang pas presentasi kelompok Psikologi Umum salah sebut istilah 'Classical Conditioning' jadi 'Air Conditioning'... mana satu kelas hening 3 detik baru ketawa. Malu banar rasanya handak pindah planet 😭😭💀",
-                likes: 94,
-                liked: true,
-                reposts: 27,
-                reposted: true,
-                saved: false,
-                repliesOpen: true,
+                time: "2j",
+                category: "Kehidupan Kampus",
+                body: "Masih malu banar gara-gara presentasi Psikologi Umum tadi siang. Niat hati handak menyambat 'Classical Conditioning' Ivan Pavlov, sekali tejulung muntung malah nyambat 'Air Conditioning'. Mana satu kelas sempat hening sebelum tatawaan.",
+                likes: 68,
+                liked: false,
                 replies: [
                     {
                         author: "Kak Nabil",
                         role: "Kating '23",
-                        isKating: true,
-                        time: "1 jam lalu",
-                        text: "Ngakak banar tapi santai aja ding 🤣🤣 Dulu kaka pas semester 1 pernah salah panggil dosen jadi 'Bunda' gara-gara habis nelpon kuitan di kampung."
+                        time: "1j",
+                        text: "Santai aja ding ai, dulu kaka pas maba pernah salah sebut Sigmund Freud jadi Sigmund Fraud di depan dosen. Sampai lulus matkulnya masih diingat kawan seangkatan."
                     },
                     {
                         author: "Putri",
                         role: "Maba '25",
-                        isKating: false,
-                        time: "1 jam lalu",
-                        text: "WKWKWK pantesan tadi ruang kelas berasa dingin, rupanya Ivan Pavlov ganti profesi jadi teknisi AC 😭"
-                    },
-                    {
-                        author: "Kak Zahra",
-                        role: "Kating '22",
-                        isKating: true,
-                        time: "45 menit lalu",
-                        text: "Aman ding, justru yang kaya itu yang bikin presentasi kalian diingat terus sama dosen secara positif karena mencairkan suasana kelas!"
+                        time: "1j",
+                        text: "Pantesan tadi ruang kelas terasa dingin ding ai, rupanya Pavlov lagi servis AC."
                     }
                 ]
             },
             {
                 id: 5,
-                author: "Salsa",
-                handle: "@salsabila_24",
-                initials: "SL",
+                author: "Rendy",
+                handle: "@rendy_24",
+                initials: "RN",
                 role: "Mahasiswa '24",
-                isKating: false,
-                time: "3 jam lalu",
-                tag: "#TipsKuliah",
-                content: "Kating yang sudah lulus mata kuliah Psikodiagnostik & Tes Grafis (BAUM, DAP, HTP), mau nanya dong... kertas HVS A4 buat tes grafis itu wajib yang 80 gsm kah atau 70 gsm kawa aja? Sama pensil HB nya merk apa yang paling pas ketebalannya?",
-                likes: 29,
+                time: "3j",
+                category: "Kuliah & SKS",
+                body: "Izin bertanya ke kakak-kakak angkatan 22 dan 23. Kalau rencana ke depan ingin magang di bagian HR / Rekrutmen perusahaan BUMN, mata kuliah pilihan semester atas yang paling kepake itu apa saja ya kak? Apakah wajib memperdalam alat tes tertentu?",
+                likes: 27,
                 liked: false,
-                reposts: 6,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
                 replies: [
+                    {
+                        author: "Kak Dimas",
+                        role: "Kating '22",
+                        time: "2j",
+                        text: "Ambil fokus mata kuliah Psikologi Industri & Organisasi (PIO), Pelatihan & Pengembangan SDM, sama Konstruksi Alat Ukur. Di tempat magang nanti yang paling sering dipakai itu cara menyusun panduan wawancara BEI ( metode STAR ) dan olah data Excel."
+                    },
                     {
                         author: "Kak Oca",
                         role: "Kating '22",
-                        isKating: true,
-                        time: "2 jam lalu",
-                        text: "Wajib 80 gsm ya ding! Soalnya kita bakal mengobservasi tekanan garis (pressure) di balik kertasnya. Kalau 70 gsm terlalu tipis, gampang tembus atau robek pas testi menghapus."
-                    },
-                    {
-                        author: "Kak Febry",
-                        role: "Kating '23",
-                        isKating: true,
-                        time: "2 jam lalu",
-                        text: "Buat pensilnya cari Staedtler atau Faber-Castell yang kode HB (jangan 2B karena terlalu hitam/lunak). Di fotokopi dekat Loktabat banyak jual paketannya."
+                        time: "2j",
+                        text: "Tambahan: pahami betul cara administrasi dan skoring tes kerja dasar biar pas diminta bantu rekrutmen massal sudah terbiasa."
                     }
                 ]
             },
             {
                 id: 6,
-                author: "Gusti",
-                handle: "@gusti_bjb",
-                initials: "GS",
+                author: "Korban Hujan",
+                handle: "@swallow_hijau",
+                initials: "KH",
                 role: "Mahasiswa '24",
-                isKating: false,
-                time: "4 jam lalu",
-                tag: "#InfoBanjarbaru",
-                content: "Info cafe, working space, atau tempat nugas di sekitaran Banjarbaru yang colokannya banyak, wifi laju, tapi kada terlalu bising buat ngerjain laprak observasi dong kak. Di kost lampu lagi kedap-kedip nah 🙏",
-                likes: 48,
+                time: "4j",
+                category: "Kehidupan Kampus",
+                body: "Siapa tadi yang tertukar sandal Swallow hijau sebelah kiri di bawah tangga gedung Ψ? Ampun ulun tinggal sebelah kanan ukuran 10, yang ditinggal di tangga malah ukuran 9 sebelah kiri. Kada kawa bulik ke parkiran nah.",
+                likes: 53,
                 liked: false,
-                reposts: 15,
-                reposted: false,
-                saved: true,
-                repliesOpen: true,
                 replies: [
                     {
-                        author: "Kak Faris",
-                        role: "Kating '23",
-                        isKating: true,
-                        time: "3 jam lalu",
-                        text: "Kalau pagi sampai sore paling tenang sebenarnya di lantai atas Perpustakaan ULM, dingin ber-AC dan gratis. Kalau malam coba daerah Loktabat Utara atau sekitaran Taman Van Der Pijl, ambil meja pojok indoor."
-                    },
-                    {
-                        author: "Arsya",
+                        author: "Dhani",
                         role: "Mahasiswa '24",
-                        isKating: false,
-                        time: "3 jam lalu",
-                        text: "Jangan ke Minggu Raya pas malam minggu aja wal ai, niatnya ngerjain laprak malah berujung beli pentol kuah sambil nonton live music wkwk."
+                        time: "3j",
+                        text: "Sandal swallow hijau tu sudah jadi inventaris bersama fakultas jar wal ai. Coba cek dekat tempat wudhu, tadi ada yang mencari sandal sebelahan jua."
                     }
                 ]
             },
             {
                 id: 7,
-                author: "Korban Sandal Tertukar",
-                handle: "@swallow_hijau",
-                initials: "KS",
-                role: "Mahasiswa '24",
-                isKating: false,
-                time: "5 jam lalu",
-                tag: "#Bepanderan",
-                content: "Siapa tadi yang naruh sandal Swallow warna hijau sebelah kiri aja di depan tangga gedung Ψ?? Sandal ulun jadi sebelahan nah ukuran 9 lawan ukuran 11, kada kawa bulik ke parkiran malunya 😭😭 Tolong cek sandal masing-masing bubuhan ai!",
-                likes: 83,
+                author: "Acha",
+                handle: "@acha_psy25",
+                initials: "AC",
+                role: "Maba '25",
+                time: "5j",
+                category: "Kuliah & SKS",
+                body: "Kak, buat tugas makalah sitasi APA 7th edition itu lebih disarankan pakai aplikasi Mendeley atau Zotero ya? Laptop ulun agak kentang, takut berat kalau buka Word sambil jalan aplikasinya.",
+                likes: 22,
                 liked: false,
-                reposts: 22,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
                 replies: [
                     {
-                        author: "Dhani",
-                        role: "Mahasiswa '24",
-                        isKating: false,
-                        time: "4 jam lalu",
-                        text: "Astaga pantesan tadi kawan ku merasa jalannya agak miring sebelah pas turun tangga gedung Ψ, hadangi 5 menit kami bulikakan ke depan musala 🤣"
-                    },
-                    {
-                        author: "Kak Ucup",
-                        role: "Kating '22",
-                        isKating: true,
-                        time: "4 jam lalu",
-                        text: "Han tia, fenomena psikologi persepsi visual: saking mengantuknya habis kuliah jam terakhir sampai kada sadar sandal beda ukuran sebelah wkwk."
+                        author: "Kak Rahma",
+                        role: "Kating '23",
+                        time: "4j",
+                        text: "Pakai Zotero aja ding! Jauh lebih ringan di laptop, jarang error sinkronisasi, dan ekstensi browser-nya tinggal sekali klik langsung otomatis mengambil metadata jurnal PDF."
                     }
                 ]
             },
             {
                 id: 8,
-                author: "Amalia",
-                handle: "@amalia_psy",
-                initials: "AM",
+                author: "Gusti",
+                handle: "@gusti_24",
+                initials: "GS",
                 role: "Mahasiswa '24",
-                isKating: false,
-                time: "6 jam lalu",
-                tag: "#TanyaKating",
-                content: "Kak, kalau praktikum Psikologi Eksperimen sederhana buat tugas kelompok itu enaknya ambil variabel bebas (IV) apa ya yang gampang dicari partisipannya di lingkungan FKIK dan kada memakan waktu terlalu lama?",
-                likes: 31,
+                time: "6j",
+                category: "Kehidupan Kampus",
+                body: "Rekomendasi tempat nugas atau ngopi di Banjarbaru yang colokannya aman, musiknya kada terlalu nyaring, dan nyaman buat baca jurnal 2-3 jam dimana lah? Di kost lagi pemadaman bergilir nah.",
+                likes: 19,
                 liked: false,
-                reposts: 8,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
                 replies: [
                     {
-                        author: "Kak Rahma",
+                        author: "Kak Faris",
                         role: "Kating '23",
-                        isKating: true,
-                        time: "5 jam lalu",
-                        text: "Coba ambil pengaruh tempo musik (musik klasik vs lo-fi vs tanpa musik) terhadap daya ingat jangka pendek (short-term memory) pakai kata-kata sederhana. Cari partisipannya gampang, cuma butuh waktu 10-15 menit per orang."
-                    },
-                    {
-                        author: "Kak Faya",
-                        role: "Kating '22",
-                        isKating: true,
-                        time: "5 jam lalu",
-                        text: "Atau eksperimen Stroop Effect maupun pengaruh jenis font & warna background bacaan terhadap kecepatan pemahaman bacaan. Praktis bisa pakai laptop!"
+                        time: "5j",
+                        text: "Kalau jam kerja paling nyaman tetap ruang baca Perpustakaan ULM. Tapi kalau sore ke malam coba cari coffee shop sekitaran Loktabat Utara atau Taman Van Der Pijl yang ada area indoor-nya."
                     }
                 ]
             },
             {
                 id: 9,
-                author: "Rendy",
-                handle: "@rendy_pio",
-                initials: "RN",
-                role: "Mahasiswa '24",
-                isKating: false,
-                time: "8 jam lalu",
-                tag: "#TipsKuliah",
-                content: "Halo kakak-kakak semester atas yang sudah pernah magang atau PKL. Izin bertanya kak, kalau minat kita ke Psikologi Industri & Organisasi (PIO/HR), skill teknis di luar teori kampus yang paling kepake pas magang di perusahaan itu apa ya kak? Terima kasih banyak kak!",
-                likes: 52,
+                author: "Zahra",
+                handle: "@zahra_psy23",
+                initials: "ZH",
+                role: "Kating '23",
+                time: "7j",
+                category: "Skripsi & JASP",
+                body: "Halo ading-ading angkatan 24 dan 25, kaka lagi butuh 15 responden lagi buat tryout skala prokrastinasi akademik. Kriteria mahasiswa aktif ULM, pengisian cuma sekitar 5 menit. Ada undian saldo e-wallet buat 5 orang beruntung, terima kasih banyak!",
+                likes: 34,
                 liked: false,
-                reposts: 19,
-                reposted: false,
-                saved: true,
-                repliesOpen: true,
                 replies: [
                     {
-                        author: "Kak Dimas",
-                        role: "Kating '22",
-                        isKating: true,
-                        time: "7 jam lalu",
-                        text: "Nomor satu wajib kuasai Microsoft Excel / Google Sheets (minimal VLOOKUP/XLOOKUP, Pivot Table, sama rapikan database pelamar). Nomor dua kemampuan menyusun pertanyaan Behavioral Event Interview (BEI) berbasis metode STAR."
+                        author: "Lita",
+                        role: "Maba '25",
+                        time: "6j",
+                        text: "Sudah diisi kak, semoga uji validitas dan reliabilitas aitemnya bagus semua!"
                     },
                     {
-                        author: "Kak Alya",
-                        role: "Kating '23",
-                        isKating: true,
-                        time: "6 jam lalu",
-                        text: "Tambahan lagi: latihan bikin matriks Analisis Jabatan (Job Analysis) sama belajar cara skoring alat tes kerja cepat & teliti. Perusahaan di Kalsel suka banar anak magang psikologi yang rapi administrasinya!"
+                        author: "Arsya",
+                        role: "Mahasiswa '24",
+                        time: "6j",
+                        text: "Done kak Zahra, semangat olah datanya!"
                     }
                 ]
             },
             {
                 id: 10,
-                author: "Anak Malam Minggu",
-                handle: "@malming_bjb",
-                initials: "MM",
+                author: "Tegar",
+                handle: "@tegar_25",
+                initials: "TG",
                 role: "Maba '25",
-                isKating: false,
-                time: "10 jam lalu",
-                tag: "#Bepanderan",
-                content: "Malam minggu bubuhan psikologi pada kemana nih? Jangan bilang di kost aja menatap layar laptop sambil ditemani jurnal internasional Q1 bahasa Inggris... ayo keluar hirup udara Lapangan Murjani kah kita! 😂✨",
-                likes: 64,
+                time: "9j",
+                category: "Kuliah & SKS",
+                body: "Kak, handak batakun. Kalau turun lapangan buat observasi wawancara tugas mata kuliah pertama kali itu pakaiannya wajib kemeja putih hitam kah atau boleh kemeja bebas rapi berkerah?",
+                likes: 18,
                 liked: false,
-                reposts: 12,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
                 replies: [
                     {
-                        author: "Faris",
-                        role: "Mahasiswa '24",
-                        isKating: false,
-                        time: "9 jam lalu",
-                        text: "Lapangan Murjani macet pol malam minggu ding ai, mending push rank Mobile Legends 5-stack di warkop sambil minum es teh jumbo wkwk."
-                    },
-                    {
-                        author: "Kak Zulfa",
+                        author: "Kak Febry",
                         role: "Kating '23",
-                        isKating: true,
-                        time: "8 jam lalu",
-                        text: "Tim rebahan di kost sambil marathon anime Frieren setelah seminggu penuh berkutat lawan laporan praktikum hadir ✋😌"
+                        time: "8j",
+                        text: "Tergantung kesepakatan dosen pengampu ding, tapi amannya pakai kemeja berkerah warna netral (putih/biru muda/krem), celana kain hitam, sama sepatu tertutup biar sopan pas bertemu subjek."
                     }
                 ]
             },
             {
                 id: 11,
-                author: "Anonim Tingkat Akhir",
-                handle: "@pejuang_revisi",
-                initials: "Ψ",
-                role: "Kating '22",
-                isKating: true,
-                time: "12 jam lalu",
-                tag: "#Sambatan",
-                content: "Tips buat ading-ading maba & semester tengah: mulai sekarang biasakan pakai aplikasi Mendeley atau Zotero setiap bikin tugas makalah! Jangan nunggu skripsi baru belajar bikin daftar pustaka APA 7th manual, bisa keriting jari kalian 😭🙏",
-                likes: 112,
-                liked: true,
-                reposts: 41,
-                reposted: false,
-                saved: true,
-                repliesOpen: true,
+                author: "Salsa",
+                handle: "@salsabila_24",
+                initials: "SL",
+                role: "Mahasiswa '24",
+                time: "11j",
+                category: "Kuliah & SKS",
+                body: "Alhamdulillah akhirnya selesai juga responsi laporan praktikum Psikologi Eksperimen minggu ini. Rasanya lega banar bisa tidur nyenyak tanpa membayangkan desain between-subject lawan within-subject.",
+                likes: 41,
+                liked: false,
                 replies: [
                     {
-                        author: "Acha",
-                        role: "Maba '25",
-                        isKating: false,
-                        time: "11 jam lalu",
-                        text: "Siap kak! Kemarin baru aja download Zotero, ternyata memang jauh lebih cepat tinggal klik ekstensi di browser langsung masuk sitasinya."
-                    },
-                    {
-                        author: "Kak Oca",
-                        role: "Kating '22",
-                        isKating: true,
-                        time: "10 jam lalu",
-                        text: "Bujur banar! Sama biasakan simpan file PDF jurnalnya di satu folder khusus per variabel, jangan dikasih nama 'jurnal_fix_banget_revisi2.pdf' wkwk."
+                        author: "Kak Alya",
+                        role: "Kating '23",
+                        time: "10j",
+                        text: "Selamat istirahat! Nikmati akhir pekannya sebelum masuk bab praktikum selanjutnya."
                     }
                 ]
             },
             {
                 id: 12,
-                author: "Tegar",
-                handle: "@tegar_psy25",
-                initials: "TG",
-                role: "Maba '25",
-                isKating: false,
-                time: "14 jam lalu",
-                tag: "#InfoBanjarbaru",
-                content: "Bubuhan pian ada yang tahu tempat fotokopi & jilid spiral di sekitar Banjarbaru yang buka sampai malam kah? Esok pagi jam 08.00 ada pengumpulan makalah kelompok, printer kawan tiba-tiba ngambek tinta hitamnya putus-putus 😅",
-                likes: 24,
+                author: "Anonim Malam",
+                handle: "@panderan_banjar",
+                initials: "AM",
+                role: "Mahasiswa '24",
+                time: "14j",
+                category: "Kehidupan Kampus",
+                body: "Kenapa lah setiap kali bulik kampung atau kumpul keluarga besar, pasti ada aja paman atau acil yang batakun: 'Ikam kuliah psikologi lah? Cuba tebak apa yang lagi kupikirakan sekarang'. Asa handak ku suruh isi skala Likert 60 aitem dahulu.",
+                likes: 76,
                 liked: false,
-                reposts: 5,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
                 replies: [
                     {
-                        author: "Kak Nabil",
-                        role: "Kating '23",
-                        isKating: true,
-                        time: "13 jam lalu",
-                        text: "Deretan Jalan Panglima Batur atau dekat bundaran Simpang Empat ada beberapa fotokopi besar yang buka sampai jam 10 malam ding. Langsung gas kesana aja!"
-                    },
-                    {
-                        author: "Gusti",
-                        role: "Mahasiswa '24",
-                        isKating: false,
-                        time: "13 jam lalu",
-                        text: "Kirim file PDF-nya lewat WA dulu ke abangnya biar pas sampai tinggal ambil, kada usah antri lama."
+                        author: "Kak Ucup",
+                        role: "Kating '22",
+                        time: "13j",
+                        text: "Pertanyaan wajib sepanjang masa itu wal ai. Biasanya kusahuti: 'Ulun belajar psikologi mang ai, lain belajar ilmu terawangan'."
                     }
                 ]
             }
@@ -2035,490 +1195,324 @@
 
         const opportunitiesData = [
             {
-                title: "Magang HR Recruitment & Asesmen PT Adaro Indonesia",
-                category: "Magang PIO/Klinis",
-                deadline: "4 Hari Lagi",
-                org: "PT Adaro Indonesia • Banjarbaru/Tabalong",
-                desc: "Kesempatan praktik observasi asesmen psikologi, administrasi alat tes, dan rekrutmen karyawan bagi mahasiswa Semester 5–7."
+                title: "Magang HR Recruitment & Asesmen — PT Adaro Indonesia",
+                category: "Magang",
+                meta: "Tenggat: 30 November 2026 · Kalimantan Selatan",
+                desc: "Kesempatan praktik observasi asesmen psikologi, administrasi alat tes kerja, dan penyusunan laporan rekrutmen bagi mahasiswa Semester 5–7."
             },
             {
                 title: "Beasiswa Bank Indonesia (GenBI) Kalimantan Selatan",
                 category: "Beasiswa",
-                deadline: "9 Hari Lagi",
-                org: "Bank Indonesia KPw Kalsel • ULM",
-                desc: "Tunjangan biaya pendidikan bulanan, pelatihan kepemimpinan nasional, dan jejaring mahasiswa lintas fakultas."
+                meta: "Tenggat: 18 November 2026 · Universitas Lambung Mangkurat",
+                desc: "Bantuan biaya pendidikan bulanan serta program pengembangan kepemimpinan bagi mahasiswa aktif minimal Semester 3 dengan IPK ≥ 3.25."
             },
             {
-                title: "Asisten Riset Payung: Resiliensi Komunitas Lahan Basah",
-                category: "Lomba & Riset",
-                deadline: "7 Hari Lagi",
-                org: "Dosen Psikologi Sosial FKIK ULM",
-                desc: "Rekrutmen 6 mahasiswa untuk pengambilan data lapangan, enumerator kuesioner, dan olah data statistik JASP."
+                title: "Rekrutmen Asisten Riset: Resiliensi Komunitas Lahan Basah",
+                category: "Riset & Lomba",
+                meta: "Tenggat: 22 November 2026 · Dosen Psikologi Sosial FKIK ULM",
+                desc: "Terbuka untuk 4 mahasiswa yang tertarik membantu pengambilan data lapangan, wawancara subjek, dan pengolahan data di JASP."
             },
             {
                 title: "Delegasi Kompetisi Esai & Debat Psikologi Nasional ILMPI",
-                category: "Lomba & Riset",
-                deadline: "14 Hari Lagi",
-                org: "ILMPI Wilayah V Kalimantan",
-                desc: "Pendanaan penuh registrasi lomba dan pendampingan intensif bersama dosen pembimbing Psikologi FKIK ULM."
+                category: "Riset & Lomba",
+                meta: "Tenggat: 5 Desember 2026 · Nasional",
+                desc: "Pendaftaran delegasi mahasiswa Psikologi ULM untuk cabang lomba karya tulis ilmiah dan debat psikologi tingkat nasional."
             },
             {
                 title: "Magang Asisten Psikolog Klinis & Tumbuh Kembang Anak",
-                category: "Magang PIO/Klinis",
-                deadline: "12 Hari Lagi",
-                org: "Biro Psikologi Mitra Banjarbaru",
-                desc: "Observasi sesi konseling, penyiapan instrumen tes inteligensi/grafis, dan penyusunan draf awal laporan observasi."
-            },
-            {
-                title: "Beasiswa Prestasi Akademik & Aktivis FKIK ULM",
-                category: "Beasiswa",
-                deadline: "20 Hari Lagi",
-                org: "Universitas Lambung Mangkurat",
-                desc: "Bantuan UKT dan dana penunjang buku literatur bagi mahasiswa aktif dengan IPK minimal 3.40."
+                category: "Magang",
+                meta: "Tenggat: 10 Desember 2026 · Banjarbaru",
+                desc: "Observasi sesi asesmen tumbuh kembang, penyiapan instrumen tes grafis, serta penyusunan draf awal laporan observasi perilaku."
             }
         ];
 
         const archivesData = [
             {
-                code: "SEM 1–2",
-                title: "E-Book Biopsikologi (Kalat), Psikologi Umum & Filsafat",
-                meta: "42 File PDF & Rangkuman Kuis",
-                desc: "Termasuk PDF buku Biopsikologi Kalat, atlas anatomi lobus otak, dan catatan pengantar sejarah aliran psikologi."
+                code: "Semester 1 & 2",
+                title: "Literatur Dasar: Psikologi Umum, Biopsikologi (Kalat), & Filsafat",
+                meta: "PDF E-Book & Rangkuman Materi",
+                desc: "Berisi buku referensi utama Biopsikologi Kalat, pengantar sejarah aliran psikologi, serta catatan kuliah tahun pertama."
             },
             {
-                code: "SEM 3–4",
-                title: "Modul Praktikum Psikometri, JASP & Psikologi Eksperimen",
-                meta: "38 File + Contoh Blueprint Skala",
-                desc: "Panduan uji normalitas & reliabilitas di JASP/SPSS, contoh tabel blueprint skala psikologi, dan template laporan eksperimen."
+                code: "Semester 3 & 4",
+                title: "Modul Praktikum Psikometri, Statistik JASP, & Psikologi Eksperimen",
+                meta: "Modul Praktikum & Panduan Olah Data",
+                desc: "Panduan langkah demi langkah uji asumsi klasik, validitas aitem, reliabilitas Cronbach's Alpha di JASP, dan format laporan eksperimen."
             },
             {
-                code: "SEM 5–6",
-                title: "Panduan Psikodiagnostik, Tes Grafis & Materi PIO/Klinis",
-                meta: "54 Modul & Literatur Kasus",
-                desc: "Spesifikasi administrasi tes grafis (BAUM/DAP/HTP), panduan wawancara BEI STAR, serta analisis jabatan PIO."
+                code: "Semester 5 & 6",
+                title: "Materi Psikodiagnostik, Wawancara BEI, & Konstruksi Alat Ukur",
+                meta: "Bahan Ajar & Contoh Blueprint Skala",
+                desc: "Panduan penyusunan kisi-kisi instrumen skala psikologi, administrasi tes, dan materi pilihan PIO maupun Klinis."
             },
             {
-                code: "APA 7TH",
-                title: "Pedoman Skripsi FKIK ULM & Sitasi Zotero/Mendeley APA 7th",
-                meta: "19 Dokumen Template Word & PDF",
-                desc: "Format penulisan tugas akhir dan makalah ilmiah terbaru sesuai standar American Psychological Association Edisi ke-7."
+                code: "Panduan Ilmiah",
+                title: "Pedoman Penulisan Skripsi FKIK ULM & Sitasi APA Edisi ke-7",
+                meta: "Template Word & Panduan Zotero",
+                desc: "Standar penulisan karya tulis ilmiah, tata cara penulisan daftar pustaka APA 7th Edition, serta template laporan praktikum."
             },
             {
-                code: "BANK SOAL",
-                title: "Kumpulan Latihan Soal UTS/UAS & Review Jurnal Kakak Tingkat",
-                meta: "60+ Berkas Latihan",
-                desc: "Arsip rangkuman materi belajar bersama menjelang pekan ujian tengah dan akhir semester."
-            },
-            {
-                code: "ADMINISTRASI",
-                title: "Template Surat Izin Observasi, Pengantar PKL & Etik Riset",
-                meta: "15 Dokumen Siap Unduh",
-                desc: "Format surat resmi untuk pengambilan data tugas lapangan mata kuliah dan permohonan magang mandiri."
+                code: "Administrasi",
+                title: "Format Surat Izin Observasi, Pengantar Pengambilan Data, & Etik",
+                meta: "Dokumen Word Siap Unduh",
+                desc: "Kumpulan draf surat permohonan izin turun lapangan untuk tugas mata kuliah maupun penelitian tugas akhir."
             }
         ];
 
-        let currentThreadFilter = "ALL";
-        let currentOppFilter = "ALL";
+        let activeThreadCategory = "Semua";
+        let activeOppCategory = "Semua";
 
         /* ==========================================================================
-           NAVIGATION & TAB SWITCHING
+           NAVIGATION
            ========================================================================== */
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-view').forEach(sec => sec.classList.remove('active'));
-            const target = document.getElementById('view-' + tabId);
+        function navigate(pageId) {
+            document.querySelectorAll('.view-page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
             if (target) target.classList.add('active');
 
-            // Update Desktop Nav
-            document.querySelectorAll('.nav-pill-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-nav') === pageId);
             });
 
-            // Update Mobile Bottom Nav
-            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-mob') === tabId);
+            document.querySelectorAll('.mob-link').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-mob') === pageId);
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /* ==========================================================================
-           TANYA KATING & BEPANDERAN (X / TWITTER TIMELINE RENDERER)
+           TANYA KATING RENDERING & INTERACTIONS
            ========================================================================== */
-        function updateComposerAvatar() {
-            const isAnon = document.getElementById('postAnonCheckbox').checked;
-            const role = document.getElementById('postAuthorRole').value;
-            const avatar = document.getElementById('composerAvatarPreview');
-
-            if (isAnon) {
-                avatar.textContent = "Ψ";
-                avatar.classList.remove('kating');
-            } else if (role.includes('Kating')) {
-                avatar.textContent = role.replace("Kating '", "K");
-                avatar.classList.add('kating');
-            } else {
-                avatar.textContent = role.includes('25') ? "M25" : "M24";
-                avatar.classList.remove('kating');
-            }
-        }
-
-        function setThreadFilter(filterVal) {
-            currentThreadFilter = filterVal;
-            document.querySelectorAll('#topicFilterStrip .filter-chip').forEach(chip => {
-                chip.classList.toggle('active', chip.getAttribute('data-filter') === filterVal);
+        function filterThreads(category) {
+            activeThreadCategory = category;
+            document.querySelectorAll('#threadFilterBar .filter-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.getAttribute('data-cat') === category);
             });
             renderThreads();
         }
 
-        function quickSearchTopic(keyword) {
-            document.getElementById('threadSearchInput').value = keyword;
-            setThreadFilter('ALL');
-            renderThreads();
+        function renderThreadItemHTML(t, isPreview = false) {
+            const repliesHTML = t.replies.map(r => `
+                <div class="reply-node">
+                    <div class="reply-meta">
+                        <span class="reply-author">${r.author}</span>
+                        <span class="thread-role">${r.role}</span>
+                        <span class="thread-handle">· ${r.time}</span>
+                    </div>
+                    <p class="reply-text">${r.text}</p>
+                </div>
+            `).join('');
+
+            return `
+                <article class="thread-item">
+                    <div class="thread-layout">
+                        <div class="avatar">${t.initials}</div>
+                        <div class="thread-main">
+                            <div class="thread-meta">
+                                <span class="thread-author">${t.author}</span>
+                                <span class="thread-role">${t.role}</span>
+                                <span class="thread-handle">${t.handle} · ${t.time}</span>
+                            </div>
+
+                            <p class="thread-body">${t.body}</p>
+
+                            <div class="thread-footer">
+                                ${isPreview ? `
+                                    <button class="action-link" onclick="navigate('tanyakating')">
+                                        Balas (${t.replies.length})
+                                    </button>
+                                ` : `
+                                    <button class="action-link" onclick="toggleReplyForm(${t.id})">
+                                        Balas (${t.replies.length})
+                                    </button>
+                                `}
+                                <button class="action-link ${t.liked ? 'liked' : ''}" onclick="toggleLikeThread(${t.id})">
+                                    ${t.liked ? 'Disukai' : 'Suka'} (${t.likes})
+                                </button>
+                            </div>
+
+                            ${t.replies.length > 0 ? `<div class="replies-list">${repliesHTML}</div>` : ''}
+
+                            ${!isPreview ? `
+                                <div id="replyForm-${t.id}" class="reply-form">
+                                    <div class="reply-form-row">
+                                        <input type="text" id="replyAuthor-${t.id}" class="field-input" placeholder="Nama (opsional)" style="flex:1; min-width:140px;">
+                                        <select id="replyRole-${t.id}" class="field-select" style="width:auto; min-width:150px;">
+                                            <option value="Kating '23">Kating '23</option>
+                                            <option value="Kating '22">Kating '22</option>
+                                            <option value="Mahasiswa '24">Mahasiswa '24</option>
+                                            <option value="Maba '25">Maba '25</option>
+                                        </select>
+                                    </div>
+                                    <div class="reply-form-row">
+                                        <input type="text" id="replyText-${t.id}" class="field-input" placeholder="Tulis balasan..." style="flex:1;">
+                                        <button class="btn-primary" onclick="submitReply(${t.id})">Kirim</button>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+            `;
         }
 
         function renderThreads() {
-            const container = document.getElementById('threadsFeedList');
-            const query = (document.getElementById('threadSearchInput')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('threadsContainer');
+            const filtered = activeThreadCategory === "Semua"
+                ? threadsData
+                : threadsData.filter(t => t.category === activeThreadCategory);
 
-            const filtered = studentThreads.filter(t => {
-                const matchFilter =
-                    currentThreadFilter === "ALL" ? true :
-                    currentThreadFilter === "SAVED" ? t.saved :
-                    t.tag === currentThreadFilter;
+            container.innerHTML = filtered.map(t => renderThreadItemHTML(t, false)).join('');
 
-                const inReplies = t.replies.some(r => r.text.toLowerCase().includes(query) || r.author.toLowerCase().includes(query));
-                const matchSearch = !query ||
-                    t.content.toLowerCase().includes(query) ||
-                    t.author.toLowerCase().includes(query) ||
-                    t.tag.toLowerCase().includes(query) ||
-                    inReplies;
-
-                return matchFilter && matchSearch;
-            });
-
-            // Update counters
-            document.getElementById('navThreadBadge').textContent = studentThreads.length;
-            const heroCount = document.getElementById('heroThreadCount');
-            if (heroCount) {
-                heroCount.innerHTML = `${studentThreads.length} <span style="font-size:12px; font-weight:500; color:var(--text-secondary);">Utas Ramai</span>`;
-            }
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="card" style="padding:32px; text-align:center; color:var(--text-secondary); font-size:13.5px;">
-                        Tidak ada obrolan yang cocok dengan kata kunci tersebut. Yuk mulai utas baru di atas!
-                    </div>
-                `;
-            } else {
-                container.innerHTML = filtered.map(t => `
-                    <article class="tweet-card">
-                        <div class="tweet-header">
-                            <div class="tweet-author-wrap">
-                                <div class="avatar-circle ${t.isKating ? 'kating' : ''}">${t.initials}</div>
-                                <div class="tweet-author-meta">
-                                    <div class="tweet-name-line">
-                                        <span class="tweet-author-name">${t.author}</span>
-                                        <span class="role-badge ${t.isKating ? 'kating-badge' : ''}">${t.role}</span>
-                                    </div>
-                                    <div class="tweet-handle-time">${t.handle} • ${t.time}</div>
-                                </div>
-                            </div>
-                            <span class="tweet-tag-pill" onclick="setThreadFilter('${t.tag}')">${t.tag}</span>
-                        </div>
-
-                        <p class="tweet-content">${t.content}</p>
-
-                        <div class="tweet-actions">
-                            <button class="tweet-action-btn" onclick="toggleRepliesBox(${t.id})" title="Lihat atau tambah balasan">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                                <span>${t.replies.length} Balasan</span>
-                            </button>
-
-                            <button class="tweet-action-btn ${t.reposted ? 'reposted' : ''}" onclick="toggleRepost(${t.id})" title="Bagikan ulang">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                <span>${t.reposts}</span>
-                            </button>
-
-                            <button class="tweet-action-btn ${t.liked ? 'liked' : ''}" onclick="toggleLike(${t.id})" title="Suka">
-                                <span>${t.liked ? '♥' : '♡'}</span>
-                                <span>${t.likes}</span>
-                            </button>
-
-                            <button class="tweet-action-btn ${t.saved ? 'saved' : ''}" onclick="toggleBookmark(${t.id})" title="Simpan Utas">
-                                <span>${t.saved ? '★ Tersimpan' : '☆ Simpan'}</span>
-                            </button>
-                        </div>
-
-                        <!-- Nested Replies & Inline Reply Box -->
-                        <div id="repliesBox-${t.id}" class="replies-Thread-box" style="display: ${t.repliesOpen ? 'block' : 'none'};">
-                            ${t.replies.map(r => `
-                                <div class="reply-item">
-                                    <div class="reply-avatar ${r.isKating ? 'kating' : ''}">${r.isKating ? 'K' : 'M'}</div>
-                                    <div class="reply-body">
-                                        <div class="reply-header">
-                                            <span class="reply-author">${r.author}</span>
-                                            <span class="role-badge ${r.isKating ? 'kating-badge' : ''}" style="font-size:9.5px; padding:1px 6px;">${r.role}</span>
-                                            <span style="font-size:11px; color:var(--text-muted);">• ${r.time}</span>
-                                        </div>
-                                        <p class="reply-text">${r.text}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-
-                            <!-- Add a Reply Inline -->
-                            <div class="inline-reply-form">
-                                <select id="replyRole-${t.id}" class="select-clean" style="padding:6px 10px; font-size:12px;">
-                                    <option value="Kating '23">Balas sbg Kating '23</option>
-                                    <option value="Kating '22">Balas sbg Kating '22</option>
-                                    <option value="Mahasiswa '24">Balas sbg Mahasiswa '24</option>
-                                    <option value="Maba '25">Balas sbg Maba '25</option>
-                                </select>
-                                <input type="text" id="replyInput-${t.id}" class="input-clean" style="flex:1; min-width:160px; padding:7px 12px; font-size:12.5px;" placeholder="Ikut nimbrung atau bantu jawab di utas ini...">
-                                <button class="btn-ocean" style="padding:7px 14px; font-size:12px;" onclick="addReply(${t.id})">Balas</button>
-                            </div>
-                        </div>
-                    </article>
-                `).join('');
-            }
-
-            // Render Top 2 Trending Threads on Home Tab
-            const homePreview = document.getElementById('homeTrendingThreads');
+            // Render Top 2 Preview on Beranda
+            const homePreview = document.getElementById('homeRecentThreads');
             if (homePreview) {
-                homePreview.innerHTML = studentThreads.slice(0, 2).map(t => `
-                    <article class="card card-hover" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;" onclick="switchTab('tanyakating')">
-                        <div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-                                <div style="display:flex; align-items:center; gap:9px;">
-                                    <div class="avatar-circle ${t.isKating ? 'kating' : ''}" style="width:34px; height:34px; font-size:11px;">${t.initials}</div>
-                                    <div>
-                                        <span style="font-size:13.5px; font-weight:700; color:var(--text-main);">${t.author}</span>
-                                        <span class="role-badge ${t.isKating ? 'kating-badge' : ''}" style="margin-left:5px;">${t.role}</span>
-                                    </div>
-                                </div>
-                                <span class="pill-cream" style="font-size:10.5px;">${t.tag}</span>
-                            </div>
-                            <p style="font-size:13.5px; color:var(--text-main); line-height:1.55; margin-bottom:12px;">${t.content}</p>
-                        </div>
-                        <div style="padding-top:10px; border-top:1px solid var(--border-hairline); display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-secondary);">
-                            <span>💬 ${t.replies.length} Balasan Kating &amp; Mahasiswa</span>
-                            <span style="font-weight:700; color:var(--ocean);">Buka Utas →</span>
-                        </div>
-                    </article>
-                `).join('');
+                homePreview.innerHTML = threadsData.slice(0, 2).map(t => renderThreadItemHTML(t, true)).join('');
             }
         }
 
-        function createNewThread() {
-            const nameEl = document.getElementById('postAuthorName');
-            const roleEl = document.getElementById('postAuthorRole');
-            const tagEl = document.getElementById('postTopicTag');
-            const bodyEl = document.getElementById('postBodyInput');
-            const anonEl = document.getElementById('postAnonCheckbox');
+        function submitNewThread() {
+            const nameInput = document.getElementById('inputAuthorName');
+            const roleSelect = document.getElementById('inputAuthorRole');
+            const catSelect = document.getElementById('inputThreadCategory');
+            const bodyInput = document.getElementById('inputThreadBody');
 
-            const content = bodyEl.value.trim();
-            if (!content) {
-                showToast("Tulis dulu pertanyaan atau bahan bepanderannya ya!");
-                return;
-            }
+            const bodyText = bodyInput.value.trim();
+            if (!bodyText) return;
 
-            const role = roleEl.value;
-            const isAnon = anonEl.checked;
-            const isKating = role.includes('Kating');
-            const authorName = isAnon ? "Mahasiswa Anonim" : (nameEl.value.trim() || "Mahasiswa Psikologi");
-            const initials = isAnon ? "Ψ" : authorName.slice(0, 2).toUpperCase();
-            const handle = isAnon ? "@anonim_ulm" : "@" + authorName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) + "_psy";
+            const role = roleSelect.value;
+            const rawName = nameInput.value.trim();
+            const author = (role === "Anonim" || !rawName) ? "Mahasiswa Anonim" : rawName;
+            const initials = author === "Mahasiswa Anonim" ? "Ψ" : author.slice(0, 2).toUpperCase();
+            const handle = "@" + author.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10);
 
-            studentThreads.unshift({
+            threadsData.unshift({
                 id: Date.now(),
-                author: authorName,
+                author: author,
                 handle: handle,
                 initials: initials,
                 role: role,
-                isKating: isKating,
                 time: "Baru saja",
-                tag: tagEl.value,
-                content: content,
+                category: catSelect.value,
+                body: bodyText,
                 likes: 1,
                 liked: true,
-                reposts: 0,
-                reposted: false,
-                saved: false,
-                repliesOpen: true,
                 replies: []
             });
 
-            bodyEl.value = "";
-            setThreadFilter("ALL");
-            showToast("Utas berhasil dikirim ke timeline Tanya Kating & Bepanderan!");
+            bodyInput.value = "";
+            nameInput.value = "";
+            filterThreads("Semua");
         }
 
-        function toggleRepliesBox(threadId) {
-            const t = studentThreads.find(item => item.id === threadId);
-            if (t) {
-                t.repliesOpen = !t.repliesOpen;
-                renderThreads();
+        function toggleReplyForm(threadId) {
+            const form = document.getElementById('replyForm-' + threadId);
+            if (form) {
+                form.classList.toggle('open');
+                if (form.classList.contains('open')) {
+                    const input = document.getElementById('replyText-' + threadId);
+                    if (input) input.focus();
+                }
             }
         }
 
-        function addReply(threadId) {
-            const input = document.getElementById('replyInput-' + threadId);
+        function submitReply(threadId) {
+            const authorInput = document.getElementById('replyAuthor-' + threadId);
             const roleSelect = document.getElementById('replyRole-' + threadId);
-            const text = input.value.trim();
-            if (!text) {
-                showToast("Tuliskan isi balasan terlebih dahulu.");
-                return;
-            }
+            const textInput = document.getElementById('replyText-' + threadId);
+
+            const text = textInput.value.trim();
+            if (!text) return;
 
             const role = roleSelect.value;
-            const isKating = role.includes('Kating');
-            const t = studentThreads.find(item => item.id === threadId);
-            if (t) {
-                t.replies.push({
-                    author: isKating ? "Kakak Tingkat" : "Mahasiswa Psikologi",
+            const rawName = authorInput.value.trim();
+            const author = rawName || (role.includes('Kating') ? 'Kakak Tingkat' : 'Mahasiswa');
+
+            const thread = threadsData.find(t => t.id === threadId);
+            if (thread) {
+                thread.replies.push({
+                    author: author,
                     role: role,
-                    isKating: isKating,
                     time: "Baru saja",
                     text: text
                 });
-                t.repliesOpen = true;
-                renderThreads();
-                showToast("Balasan berhasil ditambahkan ke utas!");
-            }
-        }
-
-        function toggleLike(threadId) {
-            const t = studentThreads.find(item => item.id === threadId);
-            if (t) {
-                t.liked = !t.liked;
-                t.likes += t.liked ? 1 : -1;
                 renderThreads();
             }
         }
 
-        function toggleRepost(threadId) {
-            const t = studentThreads.find(item => item.id === threadId);
-            if (t) {
-                t.reposted = !t.reposted;
-                t.reposts += t.reposted ? 1 : -1;
+        function toggleLikeThread(threadId) {
+            const thread = threadsData.find(t => t.id === threadId);
+            if (thread) {
+                thread.liked = !thread.liked;
+                thread.likes += thread.liked ? 1 : -1;
                 renderThreads();
-            }
-        }
-
-        function toggleBookmark(threadId) {
-            const t = studentThreads.find(item => item.id === threadId);
-            if (t) {
-                t.saved = !t.saved;
-                renderThreads();
-                showToast(t.saved ? "Utas disimpan ke daftar bacaan." : "Utas dihapus dari simpanan.");
             }
         }
 
         /* ==========================================================================
-           OPPORTUNITIES & ARCHIVES RENDERERS
+           PELUANG & ARSIP RENDERERS
            ========================================================================== */
-        function setOppFilter(cat) {
-            currentOppFilter = cat;
-            document.querySelectorAll('[data-opp]').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-opp') === cat);
+        function filterOpportunities(cat) {
+            activeOppCategory = cat;
+            document.querySelectorAll('#oppFilterBar .filter-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.getAttribute('data-opp') === cat);
             });
             renderOpportunities();
         }
 
         function renderOpportunities() {
-            const q = (document.getElementById('oppSearchInput')?.value || '').toLowerCase();
-            const grid = document.getElementById('oppCardsGrid');
-            const filtered = opportunitiesData.filter(o => {
-                const matchCat = currentOppFilter === 'ALL' || o.category === currentOppFilter;
-                const matchQ = o.title.toLowerCase().includes(q) || o.desc.toLowerCase().includes(q);
-                return matchCat && matchQ;
-            });
+            const container = document.getElementById('opportunitiesContainer');
+            const filtered = activeOppCategory === "Semua"
+                ? opportunitiesData
+                : opportunitiesData.filter(o => o.category === activeOppCategory);
 
-            grid.innerHTML = filtered.map(o => `
-                <article class="card card-hover" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
-                    <div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-                            <span class="pill-cream">${o.category}</span>
-                            <span class="mono-tag" style="color:var(--text-secondary);">⏳ ${o.deadline}</span>
+            container.innerHTML = filtered.map(o => `
+                <article class="item-row">
+                    <div class="item-main">
+                        <div class="item-meta">
+                            <span class="item-tag">${o.category}</span>
+                            <span>${o.meta}</span>
                         </div>
-                        <h3 style="font-size:16px; font-weight:700; color:var(--ocean); line-height:1.35;">${o.title}</h3>
-                        <p style="font-size:11.5px; color:var(--text-muted); margin:4px 0 10px;">${o.org}</p>
-                        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">${o.desc}</p>
+                        <h3 class="item-title">${o.title}</h3>
+                        <p class="item-desc">${o.desc}</p>
                     </div>
-                    <button class="btn-ocean" style="width:100%;" onclick="openModal('${o.title}')">Lihat Detail &amp; Daftar</button>
+                    <div class="item-action">
+                        <a href="https://drive.google.com" target="_blank" rel="noopener" class="link-subtle">Lihat panduan ↗</a>
+                    </div>
                 </article>
             `).join('');
         }
 
         function renderArchives() {
-            const q = (document.getElementById('archiveSearchInput')?.value || '').toLowerCase();
-            const driveLink = document.getElementById('cfgDriveInput')?.value || 'https://drive.google.com';
-            const grid = document.getElementById('archiveCardsGrid');
+            const q = (document.getElementById('archiveSearchInput')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('archivesContainer');
 
             const filtered = archivesData.filter(a =>
+                !q ||
                 a.title.toLowerCase().includes(q) ||
                 a.desc.toLowerCase().includes(q) ||
                 a.code.toLowerCase().includes(q)
             );
 
-            grid.innerHTML = filtered.map(a => `
-                <article class="card card-hover" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
-                    <div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <span class="pill-cream">${a.code}</span>
-                            <span class="mono-tag" style="color:var(--text-muted);">${a.meta}</span>
+            container.innerHTML = filtered.map(a => `
+                <article class="item-row">
+                    <div class="item-main">
+                        <div class="item-meta">
+                            <span class="item-tag">${a.code}</span>
+                            <span>${a.meta}</span>
                         </div>
-                        <h3 style="font-size:16px; font-weight:700; color:var(--ocean); margin-bottom:8px;">${a.title}</h3>
-                        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">${a.desc}</p>
+                        <h3 class="item-title">${a.title}</h3>
+                        <p class="item-desc">${a.desc}</p>
                     </div>
-                    <a href="${driveLink}" target="_blank" rel="noopener" class="btn-outline" style="width:100%;" onclick="showToast('Membuka folder ${a.code} di Google Drive...')">
-                        <span>Buka Folder di Google Drive ↗</span>
-                    </a>
+                    <div class="item-action">
+                        <a href="https://drive.google.com" target="_blank" rel="noopener" class="link-subtle">Buka Google Drive ↗</a>
+                    </div>
                 </article>
             `).join('');
         }
 
-        /* ==========================================================================
-           MODULAR ADMIN, MODAL & TOAST
-           ========================================================================== */
-        function saveModularConfig() {
-            const cab = document.getElementById('cfgCabinetInput').value.trim();
-            const per = document.getElementById('cfgPeriodInput').value.trim();
-            const bul = document.getElementById('cfgBulletinInput').value.trim();
-            const drv = document.getElementById('cfgDriveInput').value.trim();
-
-            if (cab) document.getElementById('uiCabinetName').textContent = cab;
-            if (per) document.getElementById('uiPeriodBadge').textContent = per;
-            if (bul) document.getElementById('uiBulletinText').textContent = bul;
-            if (drv) document.getElementById('masterDriveAnchor').href = drv;
-
-            renderArchives();
-            showToast("Pengaturan modular berhasil diperbarui!");
-        }
-
-        function openModal(title) {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('appModal').classList.add('show');
-        }
-
-        function closeModal() {
-            document.getElementById('appModal').classList.remove('show');
-        }
-
-        function submitModal() {
-            closeModal();
-            document.getElementById('modalUserInput').value = '';
-            showToast("Pendaftaran berhasil tercatat!");
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('appToast');
-            document.getElementById('appToastMsg').textContent = msg;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // Initialize everything immediately on DOM ready
+        // Initial Render
         document.addEventListener('DOMContentLoaded', () => {
             renderThreads();
             renderOpportunities();
